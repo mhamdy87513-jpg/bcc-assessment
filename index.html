@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staff Competency Assessment — Back Combined Co.</title>
+<style>
+:root{
+  --navy:#1B3A6B; --teal:#0D7377; --gold:#C8A951;
+  --bg:#F4F6FA; --card:#ffffff; --txt:#1d2433; --muted:#6b7587;
+  --ok:#1e8e5a; --bad:#c0392b; --line:#e3e8f0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh}
+.topbar{background:linear-gradient(135deg,var(--navy),#10264a);color:#fff;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:10px;background:var(--gold);color:var(--navy);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px;letter-spacing:.5px}
+.brand h1{font-size:17px;font-weight:700}
+.brand small{display:block;font-size:11px;opacity:.75;font-weight:400}
+.langbtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;padding:7px 16px;border-radius:20px;cursor:pointer;font-size:13px;font-weight:600}
+.langbtn:hover{background:rgba(255,255,255,.25)}
+.wrap{max-width:860px;margin:26px auto;padding:0 16px}
+.card{background:var(--card);border-radius:14px;box-shadow:0 4px 18px rgba(27,58,107,.08);padding:30px;border-top:4px solid var(--teal)}
+.screen{display:none}
+.screen.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{color:var(--navy);font-size:22px;margin-bottom:6px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:22px}
+label{display:block;font-size:13px;font-weight:700;color:var(--navy);margin:14px 0 6px}
+input[type=text],input[type=password],select{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:9px;font-size:14px;font-family:inherit;background:#fff}
+input:focus,select:focus{outline:none;border-color:var(--teal)}
+.instructions{background:#eef6f6;border:1px solid #cde5e5;border-radius:10px;padding:16px 20px;margin:20px 0;font-size:13.5px;line-height:2}
+.instructions b{color:var(--teal)}
+.btn{display:inline-block;background:var(--teal);color:#fff;border:none;padding:13px 34px;border-radius:9px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;transition:.15s}
+.btn:hover{background:#0a5c5f}
+.btn:disabled{background:#a9b6c6;cursor:not-allowed}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.btn.gold:hover{background:#b3923f}
+.btn.ghost{background:transparent;color:var(--teal);border:1.5px solid var(--teal)}
+.btn.sm{padding:8px 18px;font-size:13px}
+.center{text-align:center}
+.hrlink{display:block;text-align:center;margin-top:18px;color:var(--muted);font-size:12px;cursor:pointer;text-decoration:underline}
+/* quiz */
+.qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;flex-wrap:wrap}
+.qcount{font-size:13px;font-weight:700;color:var(--navy)}
+.timer{font-size:15px;font-weight:800;color:var(--teal);background:#eef6f6;padding:6px 16px;border-radius:20px;min-width:70px;text-align:center}
+.timer.warn{color:var(--bad);background:#fdecea}
+.pbar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:24px}
+.pbar>div{height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));width:0;transition:width .3s}
+.qtext{font-size:17px;font-weight:700;line-height:1.7;margin-bottom:20px;color:var(--txt)}
+.opt{display:block;border:1.5px solid var(--line);border-radius:10px;padding:13px 16px;margin-bottom:10px;cursor:pointer;font-size:14.5px;transition:.12s;background:#fff}
+.opt:hover{border-color:var(--teal);background:#f4fbfb}
+.opt.sel{border-color:var(--teal);background:#e4f3f3;font-weight:700;box-shadow:0 0 0 1px var(--teal)}
+.qfoot{margin-top:22px;display:flex;justify-content:flex-end}
+/* report */
+.scorering{width:150px;height:150px;border-radius:50%;margin:10px auto 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:800}
+.scorering .pct{font-size:34px}
+.scorering .lbl{font-size:12px;opacity:.9;font-weight:600}
+.badge{display:inline-block;padding:6px 22px;border-radius:20px;font-size:14px;font-weight:800;margin-bottom:18px}
+.compbox{margin-top:10px;text-align:start}
+.comprow{margin-bottom:13px}
+.comprow .ct{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:5px}
+.cbar{height:9px;background:var(--line);border-radius:6px;overflow:hidden}
+.cbar>div{height:100%;border-radius:6px}
+.note{background:#fff8e8;border:1px solid #ecd9a0;border-radius:10px;padding:14px 18px;font-size:13.5px;margin:20px 0;line-height:1.9}
+.sechead{color:var(--navy);font-size:16px;font-weight:800;margin:24px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--gold)}
+.devcard{border:1.5px solid var(--line);border-radius:11px;padding:15px 18px;margin-bottom:12px;background:#fff}
+.devcard.strength{border-color:#bfe3d0;background:#f3fbf7}
+.devcard.weak{border-color:#f2d7b2;background:#fffaf2}
+.devcard h3{font-size:14.5px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+.devcard .meaning{font-size:13px;color:#444;line-height:1.8;margin-bottom:8px}
+.devcard ul{margin:6px 18px 0;font-size:13px;line-height:2}
+.devcard .pillok{background:var(--ok);color:#fff;padding:2px 12px;border-radius:12px;font-size:11px;font-weight:700}
+.devcard .pilldev{background:#d68910;color:#fff;padding:2px 12px;border-radius:12px;font-size:11px;font-weight:700}
+.profilebox{background:#eef3fa;border:1px solid #cfdcf0;border-radius:11px;padding:15px 18px;font-size:13.5px;line-height:1.9;margin-bottom:16px}
+tr.clickable{cursor:pointer}
+tr.detailrow td{background:#eef6f6 !important;padding:14px 18px}
+.meta{font-size:13px;color:var(--muted);margin-bottom:14px}
+/* HR */
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:14px}
+th{background:var(--navy);color:#fff;padding:9px 10px;text-align:start;font-size:12px}
+td{padding:8px 10px;border-bottom:1px solid var(--line)}
+tr:nth-child(even) td{background:#f7f9fc}
+.tag{padding:2px 10px;border-radius:12px;font-size:11px;font-weight:700;color:#fff;display:inline-block}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.stat{background:#f3f7fb;border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center}
+.stat .v{font-size:24px;font-weight:800;color:var(--navy)}
+.stat .k{font-size:11.5px;color:var(--muted);font-weight:600;margin-top:3px}
+.toolrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.filebtn input{display:none}
+footer{text-align:center;color:var(--muted);font-size:11.5px;padding:20px}
+@media(max-width:600px){.card{padding:20px}.qtext{font-size:15.5px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand">
+    <div class="logo">BCC</div>
+    <div><h1 id="tb-title">تقييم كفاءات الموظفين</h1><small>Back Combined Co.</small></div>
+  </div>
+  <button class="langbtn" id="langbtn" onclick="toggleLang()">English</button>
+</div>
+
+<div class="wrap">
+  <!-- WELCOME -->
+  <div class="screen active card" id="scr-welcome">
+    <h2 data-i18n="w_title"></h2>
+    <p class="sub" data-i18n="w_sub"></p>
+    <label data-i18n="f_name"></label><input type="text" id="f-name" autocomplete="off">
+    <label data-i18n="f_id"></label><input type="text" id="f-id" autocomplete="off">
+    <label data-i18n="f_job"></label><input type="text" id="f-job" autocomplete="off">
+    <label data-i18n="f_email"></label><input type="text" id="f-email" autocomplete="off" dir="ltr">
+    <label data-i18n="f_dept"></label>
+    <select id="f-dept">
+      <option value="" data-i18n="f_dept_ph"></option>
+      <option value="proj" data-i18n="d_proj"></option>
+      <option value="fin" data-i18n="d_fin"></option>
+      <option value="hr" data-i18n="d_hr"></option>
+      <option value="proc" data-i18n="d_proc"></option>
+      <option value="tech" data-i18n="d_tech"></option>
+      <option value="mnt" data-i18n="d_mnt"></option>
+      <option value="hse" data-i18n="d_hse"></option>
+      <option value="sup" data-i18n="d_sup"></option>
+      <option value="est" data-i18n="d_est"></option>
+    </select>
+    <div class="instructions" id="inst"></div>
+    <div class="center"><button class="btn" onclick="startQuiz()" data-i18n="b_start"></button></div>
+    <span class="hrlink" onclick="showScreen('scr-hrlogin')" data-i18n="hr_link"></span>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="screen card" id="scr-quiz">
+    <div class="qhead">
+      <span class="qcount" id="qcount"></span>
+      <span class="timer" id="timer"></span>
+    </div>
+    <div class="pbar"><div id="pfill"></div></div>
+    <div class="qtext" id="qtext"></div>
+    <div id="opts"></div>
+    <div class="qfoot"><button class="btn" id="nextbtn" onclick="nextQ()" disabled data-i18n="b_next"></button></div>
+  </div>
+
+  <!-- SEND GATE -->
+  <div class="screen card center" id="scr-gate">
+    <h2 data-i18n="g_title"></h2>
+    <p class="sub" data-i18n="g_sub" style="max-width:520px;margin-inline:auto"></p>
+    <button class="btn gold" onclick="sendAndReveal()" data-i18n="b_sendmail"></button>
+    <div style="margin-top:16px"><span class="hrlink" onclick="copyResult()" data-i18n="b_copy" style="margin-top:0"></span></div>
+  </div>
+
+  <!-- REPORT -->
+  <div class="screen card center" id="scr-report">
+    <h2 data-i18n="r_title"></h2>
+    <p class="meta" id="r-meta"></p>
+    <div class="scorering" id="ring"><span class="pct" id="r-pct"></span><span class="lbl" data-i18n="r_score"></span></div>
+    <div class="badge" id="r-badge"></div>
+    <div class="compbox" id="compbox"></div>
+    <div id="devbox" style="text-align:start"></div>
+    <div id="careerbox" style="text-align:start"></div>
+    <div style="margin:14px 0"><button class="btn ghost" id="revbtn" onclick="toggleReview()" data-i18n="rev_btn"></button></div>
+    <div id="reviewbox" style="text-align:start;display:none"></div>
+    <div class="note" id="r-note"></div>
+    <button class="btn" onclick="exitQuiz()" data-i18n="b_exit2"></button>
+    <span class="hrlink" onclick="downloadResult()" data-i18n="b_download_opt"></span>
+  </div>
+
+  <!-- HR LOGIN -->
+  <div class="screen card center" id="scr-hrlogin">
+    <h2 data-i18n="hl_title"></h2>
+    <p class="sub" data-i18n="hl_sub"></p>
+    <input type="password" id="hr-pass" style="max-width:300px;margin:0 auto;text-align:center" onkeydown="if(event.key==='Enter')hrLogin()">
+    <p id="hr-err" style="color:var(--bad);font-size:13px;margin-top:8px;min-height:18px"></p>
+    <div style="margin-top:10px">
+      <button class="btn" onclick="hrLogin()" data-i18n="b_login"></button>
+      <button class="btn ghost" onclick="showScreen('scr-welcome')" data-i18n="b_back"></button>
+    </div>
+  </div>
+
+  <!-- HR DASHBOARD -->
+  <div class="screen card" id="scr-hr">
+    <h2 data-i18n="h_title"></h2>
+    <p class="sub" data-i18n="h_sub"></p>
+    <div class="toolrow">
+      <label class="btn sm filebtn" style="cursor:pointer"><span data-i18n="b_import"></span><input type="file" id="importfile" accept=".json" multiple onchange="importResults(this.files)"></label>
+      <button class="btn sm gold" onclick="exportCSV()" data-i18n="b_csv"></button>
+      <button class="btn sm ghost" onclick="clearHR()" data-i18n="b_clear"></button>
+      <button class="btn sm ghost" onclick="showScreen('scr-welcome')" data-i18n="b_exit"></button>
+    </div>
+    <div style="margin-top:16px">
+      <textarea id="pastebox" data-i18n-ph="paste_ph" style="width:100%;min-height:64px;border:1.5px solid var(--line);border-radius:9px;padding:10px;font-family:inherit;font-size:13px"></textarea>
+      <button class="btn sm" onclick="importPaste()" data-i18n="b_addpaste" style="margin-top:8px"></button>
+    </div>
+    <div class="statgrid" id="hrstats"></div>
+    <div id="hrcomps"></div>
+    <div style="overflow-x:auto"><table id="hrtable"></table></div>
+  </div>
+</div>
+<footer>Back Combined Co. — HR Department © 2026</footer>
+
+<script>
+/* ================= CONFIG ================= */
+const HR_PASS = "BCC-HR@2026";        // غيّر كلمة سر شاشة HR من هنا
+const SECONDS_PER_Q = 45;             // الوقت لكل سؤال بالثواني
+const SALT = "BCC-2026-COMP";         // لا تغيّره بعد بدء الاستخدام
+
+/* ================= I18N ================= */
+const I = {
+ar:{
+ tb:"تقييم كفاءات الموظفين", lang:"English",
+ w_title:"التقييم السيكومتري للكفاءات", w_sub:"شركة باك كومبايند — إدارة الموارد البشرية",
+ f_name:"الاسم الكامل", f_id:"الرقم الوظيفي", f_job:"المسمى الوظيفي", f_dept:"القسم", f_dept_ph:"— اختر القسم —",
+ d_proj:"المشاريع والهندسة", d_fin:"المالية والمحاسبة", d_hr:"الموارد البشرية والشؤون الإدارية", d_proc:"المشتريات والخدمات اللوجستية", d_tech:"المكتب الفني", d_mnt:"الصيانة", d_hse:"الأمن والسلامة", d_sup:"المراقبون والمساحون (مدني / تشطيبات / مساحة)", d_est:"التسعير والمناقصات (حساب الكميات)",
+ inst:"<b>تعليمات الاختبار:</b><br>• الاختبار 38 سؤالاً: 22 سؤال كفاءات عامة + 16 سؤالاً متخصصاً في مجال عملك.<br>• لكل سؤال <b>45 ثانية</b> — ينتقل تلقائياً عند انتهاء الوقت.<br>• <b>لا يمكن الرجوع</b> للسؤال السابق بعد الانتقال.<br>• ترتيب الأسئلة والإجابات عشوائي.<br>• عند الانتهاء اضغط زر إرسال النتيجة — سيُفتح إيميل جاهز موجه لإدارة الموارد البشرية ونسخة لإيميلك. اضغط (إرسال) ثم شاهد تقريرك التفصيلي.",
+ b_start:"ابدأ الاختبار", b_next:"التالي", b_download:"⬇ تحميل ملف النتيجة", b_login:"دخول", b_back:"رجوع",
+ b_import:"📂 استيراد ملفات النتائج", b_csv:"⬇ تصدير Excel (CSV)", b_clear:"مسح الكل", b_exit:"خروج",
+ hr_link:"دخول مدير الموارد البشرية", hl_title:"دخول HR", hl_sub:"أدخل كلمة المرور لعرض لوحة النتائج", hl_err:"كلمة مرور غير صحيحة",
+ h_title:"لوحة نتائج التقييم — HR", h_sub:"استورد ملفات النتائج المستلمة من الموظفين لعرضها ومقارنتها",
+ r_title:"ملفك السيكومتري — تقرير الكفاءات", r_score:"النتيجة",
+ r_note:"✅ تم تجهيز إيميل نتيجتك — تأكد أنك ضغطت (إرسال) في نافذة الإيميل. راجع تحليلك التفصيلي بالأعلى ثم اضغط (إنهاء وخروج).",
+ lv:["يحتاج تطوير","مقبول","جيد","ممتاز"],
+ fill:"يرجى تعبئة جميع البيانات واختيار القسم", confirm_clear:"هل أنت متأكد من مسح جميع النتائج المعروضة؟",
+ st_count:"عدد المُقيَّمين", st_avg:"متوسط النتيجة", st_top:"أعلى نتيجة", st_low:"أدنى نتيجة",
+ th:["الاسم","الرقم الوظيفي","الوظيفة","القسم","النتيجة","%","التقدير","التاريخ","المدة","صلاحية"],
+ valid:"سليم", invalid:"معدَّل!", comp_avg:"متوسط الكفاءات (كل المستوردين)",
+ imp_done:n=>"تم استيراد "+n+" نتيجة بنجاح", imp_bad:"ملف غير صالح أو تم تعديله: ",
+ timeup:"انتهى الوقت!",
+ r_profile:"قراءة عامة لنتيجتك", r_str:"✦ نقاط قوتك", r_dev:"✦ مجالات التطوير", r_what:"ما معنى هذه الكفاءة؟", r_how:"كيف تطورها عملياً؟", r_nostr:"ركز على خطة التطوير بالأسفل — كل كفاءة قابلة للتحسن بالممارسة.", r_nodev:"لا توجد مجالات ضعف واضحة — حافظ على مستواك وطوره باستمرار 👏",
+ prof:["نتيجتك الحالية تحتاج خطة تطوير واضحة. لا تعتبرها حكماً نهائياً — بل نقطة بداية: راجع المجالات بالأسفل وابدأ بأضعف كفاءتين، وناقش مع مديرك خطة تدريب خلال الفترة القادمة.","نتيجتك مقبولة وتملك أساساً جيداً، لكن هناك فجوات محددة تحتاج عملاً. ركز على مجالات التطوير بالأسفل وطبّق النصائح في عملك اليومي ثم أعد تقييم نفسك.","نتيجة جيدة تعكس كفاءة موثوقة في معظم الجوانب. لديك نقاط قوة واضحة — عزّزها، واعمل على المجالات القليلة المتبقية لتصل للامتياز.","نتيجة ممتازة تعكس إلماماً قوياً بعملك وكفاءات سلوكية عالية. حافظ على هذا المستوى وشارك خبرتك مع زملائك — فأنت مرشح طبيعي لأدوار قيادية."],
+ pill_s:"نقطة قوة", pill_d:"فرصة نمو", b_exit2:"إنهاء وخروج", b_download_opt:"⬇ تحميل نسخة من النتيجة (اختياري)", f_email:"الإيميل الوظيفي", fill_email:"يرجى إدخال إيميل صحيح", g_title:"تم احتساب نتيجتك ✅", g_sub:"لعرض تقريرك التفصيلي اضغط الزر بالأسفل — سيُفتح إيميل جاهز بنتيجتك موجهاً لإدارة الموارد البشرية ونسخة لإيميلك. اضغط (إرسال) في نافذة الإيميل ثم ارجع لمشاهدة التقرير.", b_sendmail:"📧 إرسال النتيجة وعرض التقرير", b_copy:"لم يُفتح الإيميل؟ اضغط هنا لنسخ النتيجة وأرسلها يدوياً ثم شاهد تقريرك", copied:"تم نسخ النتيجة — الصقها في إيميل جديد وأرسلها إلى M.hamdy@backcombined.com", mail_subj:"نتيجة تقييم الكفاءات", mail_intro:"نتيجة اختبار تقييم الكفاءات — Back Combined Co.\nيرجى عدم تعديل السطر أدناه:", b_addpaste:"➕ إضافة النتيجة الملصوقة", bands:["ناشئ","نامٍ","متمكن","متقدم"], psych_intro:"هذا تقييم سيكومتري مهني يقيس كفاءاتك السلوكية والفنية وفق نموذج كفاءات معياري (المستويات: ناشئ – نامٍ – متمكن – متقدم). لا توجد نتيجة «راسبة» — ملفك الشخصي يبرز سماتك المميزة ومناطق نموك ليساعدك على فهم نفسك وتخطيط مستقبلك المهني بثقة.", grow_lead:"لديك أساس قائم بالفعل في هذه الكفاءة ويمكن البناء عليه بسرعة:", c_title:"مسارك الوظيفي وخطة التعاقب (Succession Path)", c_path:"المسار المهني المحتمل في مجالك:", c_ready:"جاهزية التعاقب — وفق منهجية 9-Box المعيارية:", c_dev_plan:"خطة التطوير المقترحة (الحالي ← المستهدف):", c_comp:"الكفاءة", c_cur:"الحالي", c_tgt:"المستهدف", c_act:"إجراء مقترح", ready:["مرحلة التأسيس (Foundation): ملفك يحدد بدقة نقطة البداية — خطة تطوير مركزة 6-12 شهراً بدعم مديرك المباشر ثم إعادة التقييم. كثير من المتميزين بدأوا من هنا.","نمو داخل الدور (Develop in Role): لديك أساس حقيقي ومساحات نمو واضحة — ركّز 12-24 شهراً على تثبيت الكفاءات الأساسية بمتابعة ربع سنوية وستتغير صورة ملفك بالكامل.","جاهز خلال 1-2 سنة (Ready Soon): أساس قوي وفجوات محددة فقط — المهام التوسعية (Stretch Assignments) والتوجيه المباشر يسرّعان وصولك للدور التالي.","مرشح جاهز الآن (Ready Now): ملفك يعكس تمكناً عالياً — يُوصى بإدراجك ضمن خطة التعاقب للدور التالي وإسناد مهام قيادية توسعية خلال الدورة الحالية."], rev_btn:"📖 مراجعة إجاباتك مع الشرح", rev_title:"مراجعة الإجابات والشرح", rev_you:"إجابتك", rev_best:"الإجابة الأفضل", rev_why:"لماذا؟", rev_skip:"لم تتم الإجابة (انتهى الوقت)", rev_ok:"صحيحة ✓", exps:{comm:"لأنه يحقق وضوح الرسالة وتوثيقها واختيار القناة الأنسب، ويحل الموقف دون تصعيد غير ضروري — وهذا جوهر كفاءة التواصل.",team:"لأنه يقدّم مصلحة العمل والفريق، ويعالج الخلاف بمعايير موضوعية وبدعم الزملاء قبل التصعيد — وهذا جوهر العمل الجماعي.",prob:"لأنه يعالج السبب الجذري بمنهجية (تحليل ثم إجراء ثم توثيق) بدلاً من رد الفعل أو الاكتفاء بمعالجة الأعراض.",time:"لأنه يرتب الأولويات حسب الأثر والاستعجال ويحمي المواعيد النهائية بالتخطيط المبكر والتقدير الواقعي.",eth:"لأنه يلتزم بالسياسات والنزاهة: الإفصاح، والإبلاغ للجهة الصحيحة، ورفض أي تجاوز — حتى لو بدا بسيطاً.",job:"لأنه يمثل الممارسة الفنية والإجرائية المعتمدة في هذا الموضوع وفق أصول مجال عملك ومعاييره المهنية."}, paste_ph:"الصق هنا نص النتيجة من إيميل الموظف", paste_bad:"النص الملصوق لا يحتوي نتيجة صالحة",
+ saved_note:"💾 النتائج محفوظة تلقائياً على هذا الجهاز — تظهر تلقائياً عند دخولك القادم.",
+ row_hint:"اضغط على أي صف لعرض تفاصيل الكفاءات",
+ comps:{comm:"التواصل",team:"العمل الجماعي",prob:"حل المشكلات",time:"إدارة الوقت",eth:"النزاهة والالتزام",job:"المعرفة الوظيفية"}
+},
+en:{
+ tb:"Staff Competency Assessment", lang:"العربية",
+ w_title:"Psychometric Competency Assessment", w_sub:"Back Combined Co. — HR Department",
+ f_name:"Full Name", f_id:"Employee ID", f_job:"Job Title", f_dept:"Department", f_dept_ph:"— Select department —",
+ d_proj:"Projects & Engineering", d_fin:"Finance & Accounting", d_hr:"HR & Administration", d_proc:"Procurement & Logistics", d_tech:"Technical Office", d_mnt:"Maintenance", d_hse:"Safety & Security (HSE)", d_sup:"Site Supervisors & Surveyors (Civil / Finishing / Survey)", d_est:"Tendering & Estimation (QS)",
+ inst:"<b>Instructions:</b><br>• 38 questions: 22 general competency + 16 specialized in your field.<br>• <b>45 seconds</b> per question — auto-advances when time is up.<br>• <b>No going back</b> to previous questions.<br>• Question and answer order is randomized.<br>• When finished, click the send button — a ready email opens addressed to HR with a copy to you. Press Send, then view your detailed report.",
+ b_start:"Start Assessment", b_next:"Next", b_download:"⬇ Download Result File", b_login:"Login", b_back:"Back",
+ b_import:"📂 Import Result Files", b_csv:"⬇ Export Excel (CSV)", b_clear:"Clear All", b_exit:"Exit",
+ hr_link:"HR Manager Access", hl_title:"HR Access", hl_sub:"Enter the password to open the results dashboard", hl_err:"Incorrect password",
+ h_title:"Assessment Results Dashboard — HR", h_sub:"Import result files received from employees to view and compare",
+ r_title:"Your Psychometric Competency Profile", r_score:"SCORE",
+ r_note:"✅ Your result email was prepared — make sure you pressed Send in the email window. Review your detailed analysis above, then click Finish & Exit.",
+ lv:["Needs Development","Fair","Good","Excellent"],
+ fill:"Please fill in all fields and select a department", confirm_clear:"Clear all imported results?",
+ st_count:"Assessed", st_avg:"Average Score", st_top:"Highest", st_low:"Lowest",
+ th:["Name","Emp. ID","Job Title","Department","Score","%","Rating","Date","Duration","Integrity"],
+ valid:"Valid", invalid:"Tampered!", comp_avg:"Competency Averages (all imported)",
+ imp_done:n=>n+" result(s) imported successfully", imp_bad:"Invalid or tampered file: ",
+ timeup:"Time's up!",
+ r_profile:"Overall Reading of Your Result", r_str:"✦ Your Strengths", r_dev:"✦ Development Areas", r_what:"What does this competency mean?", r_how:"How to develop it in practice?", r_nostr:"Focus on the development plan below — every competency improves with practice.", r_nodev:"No clear weak areas — maintain and keep building on your level 👏",
+ prof:["Your current result calls for a clear development plan. Don't treat it as a final verdict — it's a starting point: review the areas below, start with your two weakest competencies, and discuss a training plan with your manager.","A fair result with a good foundation, but there are specific gaps to work on. Focus on the development areas below, apply the tips in your daily work, then reassess yourself.","A good result reflecting reliable competence in most aspects. You have clear strengths — reinforce them, and work on the few remaining areas to reach excellence.","An excellent result reflecting strong command of your job and high behavioral competencies. Maintain this level and share your expertise with colleagues — you're a natural candidate for leadership roles."],
+ pill_s:"Strength", pill_d:"Growth Area", b_exit2:"Finish & Exit", b_download_opt:"⬇ Download a copy (optional)", f_email:"Work Email", fill_email:"Please enter a valid email", g_title:"Your result is ready ✅", g_sub:"To view your detailed report, click the button below — a ready email with your result opens, addressed to HR with a copy to you. Press Send in the email window, then come back to view your report.", b_sendmail:"📧 Send Result & View Report", b_copy:"Email didn't open? Click to copy the result, send it manually, then view your report", copied:"Result copied — paste it into a new email to M.hamdy@backcombined.com", mail_subj:"Competency Assessment Result", mail_intro:"Competency Assessment Result — Back Combined Co.\nPlease do not edit the line below:", b_addpaste:"➕ Add Pasted Result", bands:["Emerging","Developing","Proficient","Advanced"], psych_intro:"This is a professional psychometric-style assessment measuring your behavioral and technical competencies against a standard competency framework (levels: Emerging – Developing – Proficient – Advanced). There is no failing result — your profile highlights your distinctive strengths and growth areas to help you understand yourself and plan your career with confidence.", grow_lead:"You already have a real foundation in this competency to build on quickly:", c_title:"Your Career Path & Succession Plan", c_path:"Potential career ladder in your field:", c_ready:"Succession readiness — per the standard 9-Box methodology:", c_dev_plan:"Suggested development plan (Current → Target):", c_comp:"Competency", c_cur:"Current", c_tgt:"Target", c_act:"Suggested action", ready:["Foundation stage: your profile pinpoints exactly where to start — a focused 6-12 month development plan with your manager's support, then reassessment. Many top performers started here.","Develop in Role: you have a real foundation with clear growth areas — spend 12-24 months consolidating core competencies with quarterly check-ins and your profile will transform.","Ready in 1-2 years (Ready Soon): a strong foundation with only specific gaps — stretch assignments and direct coaching will accelerate you to the next role.","Ready Now: your profile shows high proficiency — recommended for the succession plan to the next role with expanded leadership assignments this cycle."], rev_btn:"📖 Review Your Answers with Explanations", rev_title:"Answer Review & Explanations", rev_you:"Your answer", rev_best:"Best answer", rev_why:"Why?", rev_skip:"Not answered (time ran out)", rev_ok:"Correct ✓", exps:{comm:"It delivers a clear, documented message through the right channel and resolves the situation without unnecessary escalation — the core of communication competency.",team:"It puts the work and the team first, resolving disagreement with objective criteria and supporting colleagues before escalating — the core of teamwork.",prob:"It tackles the root cause methodically (analyze, act, document) instead of reacting to symptoms.",time:"It prioritizes by impact and urgency and protects deadlines through early planning and realistic estimates.",eth:"It upholds policy and integrity: disclosure, reporting to the right party, and refusing any violation — however minor it seems.",job:"It reflects the approved technical and procedural practice for this topic per your field's professional standards."}, paste_ph:"Paste the result text from the employee's email here", paste_bad:"The pasted text doesn't contain a valid result",
+ saved_note:"💾 Results are saved automatically on this device — they will reappear next time you log in.",
+ row_hint:"Click any row to view competency details",
+ comps:{comm:"Communication",team:"Teamwork",prob:"Problem Solving",time:"Time Management",eth:"Integrity & Compliance",job:"Job Knowledge"}
+}};
+
+/* ===== Competency meanings + practical development tips ===== */
+const DEV={
+comm:{ar:{m:"القدرة على نقل المعلومة بوضوح، اختيار القناة والأسلوب المناسبين، والتأكد من وصول الرسالة كما قصدتها.",
+ t:["أكّد كتابياً (إيميل) بعد أي اتفاق شفهي مهم لتجنب سوء الفهم","اختر القناة الصحيحة: العاجل اتصال مباشر، والموثق إيميل","عند عرض مشكلة على مديرك، قدّم معها تحليلاً وحلولاً مقترحة","تأكد من فهم الطرف الآخر باختصار: (إذن المتفق عليه هو...)"]},
+ en:{m:"Conveying information clearly, choosing the right channel and style, and verifying the message landed as intended.",
+ t:["Confirm important verbal agreements in writing (email)","Pick the right channel: urgent → call, documented → email","When raising a problem, include analysis and proposed solutions","Close conversations with a brief recap: 'So what we agreed is…'"]}},
+team:{ar:{m:"العمل بفاعلية ضمن فريق: المشاركة، دعم الزملاء، وإدارة الخلافات بما يخدم هدف العمل لا الأشخاص.",
+ t:["ناقش الخلافات بمعايير عمل واضحة (الجودة، الوقت، التكلفة) لا بالآراء الشخصية","اعرض المساعدة على الزميل المتعثر أولاً، وصعّد لقائد الفريق فقط عند استمرار المشكلة","شارك المعلومات المهمة مع الفريق أولاً بأول ولا تحتفظ بها لنفسك"]},
+ en:{m:"Working effectively within a team: contributing, supporting colleagues, and managing disagreements in service of the goal, not egos.",
+ t:["Resolve disagreements using work criteria (quality, time, cost), not personal opinions","Offer help to a struggling teammate first; escalate only if the issue persists","Share important information with the team promptly — don't keep it to yourself"]}},
+prob:{ar:{m:"تحليل المشكلة، الوصول لسببها الجذري ومعالجته بدلاً من معالجة الأعراض المتكررة.",
+ t:["استخدم أسلوب (لماذا؟ × 5): اسأل لماذا خمس مرات حتى تصل للسبب الجذري","قسّم المهمة الكبيرة أو غير المألوفة إلى خطوات صغيرة واضحة","اطلب التوجيه مبكراً — السؤال في البداية أوفر من الخطأ في النهاية","وثّق الحلول الناجحة لتكون مرجعاً عند تكرار المشكلة"]},
+ en:{m:"Analyzing a problem to its root cause and fixing it, instead of repeatedly treating symptoms.",
+ t:["Use the '5 Whys': keep asking why until you reach the root cause","Break large or unfamiliar tasks into small clear steps","Seek guidance early — asking up front is cheaper than failing at the end","Document successful fixes as a reference for recurring issues"]}},
+time:{ar:{m:"ترتيب الأولويات حسب الأهمية والاستعجال والأثر، والالتزام بالمواعيد النهائية.",
+ t:["ابدأ يومك بتحديد أهم 3 مهام وأنجزها قبل أي شيء آخر","صنّف مهامك بمصفوفة (مهم/عاجل) وابدأ بالمهم العاجل","قدّر وقتاً واقعياً لكل مهمة وأضف هامش أمان 20%","أغلق مصادر التشتت في فترات الإنجاز المركز"]},
+ en:{m:"Prioritizing by importance, urgency, and impact — and meeting deadlines.",
+ t:["Start each day by naming your top 3 tasks and finish them first","Classify tasks on an important/urgent matrix; start with important-urgent","Estimate realistic durations and add a 20% buffer","Block out distractions during focused work periods"]}},
+eth:{ar:{m:"الالتزام بسياسات الشركة وقواعد السلوك، النزاهة في التعامل، والإبلاغ عن المخالفات للجهة المختصة.",
+ t:["راجع سياسات الشركة ولائحة الجزاءات وقواعد تعارض المصالح","بلّغ المسؤول المختص عن أي مخالفة فور ملاحظتها حتى لو خارج نطاقك","ارفض أي هدية أو منفعة شخصية من الموردين وأفصح عنها لإدارتك"]},
+ en:{m:"Adhering to company policies and conduct rules, acting with integrity, and reporting violations to the right party.",
+ t:["Review company policies, the penalties code, and conflict-of-interest rules","Report any violation to the responsible party as soon as you notice it, even outside your scope","Decline any personal gift or benefit from suppliers and disclose it to management"]}},
+job:{ar:{m:"الإلمام بالمعرفة الفنية والإجراءات والأنظمة الخاصة بمجال عملك وقسمك.",
+ t:["حدد الأسئلة التي أخطأت فيها وراجع موضوعاتها تحديداً","اطلب من مديرك المباشر تدريباً أو متابعة في النقاط الأضعف","تعلم من زميل خبير عبر الملازمة العملية في المهام الفعلية","خصص 30 دقيقة أسبوعياً لمراجعة إجراءات وسياسات قسمك"]},
+ en:{m:"Command of the technical knowledge, procedures, and systems of your role and department.",
+ t:["Identify the questions you missed and review those specific topics","Ask your direct manager for training or coaching on weak points","Shadow an experienced colleague on real tasks","Spend 30 minutes weekly reviewing your department's procedures"]}}};
+
+/* ================= QUESTION BANK =================
+   q:{ar,en}, o:[4 options {ar,en}], a:correct index, c:competency */
+const GENERAL=[
+{c:"comm",q:{ar:"مدير قسم آخر أرسل إيميلاً يحمّل قسمك مسؤولية تأخير، مع نسخة لمديرك. الرد الأمثل:",en:"Another department head emails blaming your team for a delay, copying your manager. The best response:"},
+ o:[{ar:"الرد بالحقائق والتواريخ الموثقة بهدوء على نفس الأطراف، مع اقتراح اجتماع قصير لحل النقاط العالقة",en:"Reply calmly with documented facts and dates to the same recipients, proposing a short meeting to resolve open points"},
+    {ar:"الرد عليه على انفراد دون النسخ لاحتواء الموقف",en:"Reply to him privately without the CCs to contain the situation"},
+    {ar:"ترك الرد لمديرك لأنه منسوخ على الرسالة",en:"Leave the reply to your manager since he is copied"},
+    {ar:"الاتصال به هاتفياً والاكتفاء بالتوضيح الشفهي",en:"Call him and settle it verbally only"}],a:0},
+{c:"comm",q:{ar:"ستعرض تقريراً مهماً أمام الإدارة العليا ولديك 10 دقائق فقط. الأسلوب الأكثر فاعلية:",en:"You have only 10 minutes to present an important report to senior management. The most effective approach:"},
+ o:[{ar:"عرض كل التفاصيل بإيقاع سريع حتى لا يفوتهم شيء",en:"Cover every detail at a fast pace so nothing is missed"},
+    {ar:"البدء بالخلاصة والتوصية ثم التفاصيل حسب أسئلتهم، مع إرسال التقرير الكامل مسبقاً",en:"Lead with the conclusion and recommendation, then go into detail per their questions, having sent the full report in advance"},
+    {ar:"التركيز على المنهجية وخطوات العمل التي اتبعتها",en:"Focus on your methodology and the steps you followed"},
+    {ar:"طلب مد الوقت لعرض الموضوع بشكل كامل",en:"Request more time to present the topic fully"}],a:1},
+{c:"comm",q:{ar:"أعطيت زميلاً تعليمات شفهية لمهمة، واكتشفت لاحقاً أنه نفذ جزءاً منها بفهم خاطئ. التصرف الأكمل:",en:"You gave a colleague verbal instructions and later found he executed part of them on a wrong understanding. The most complete action:"},
+ o:[{ar:"تصحيح الفهم شفهياً ومتابعة التنفيذ",en:"Correct his understanding verbally and continue"},
+    {ar:"إعادة تنفيذ الجزء الخاطئ بنفسك لكسب الوقت",en:"Redo the wrong part yourself to save time"},
+    {ar:"إيقاف الجزء الخاطئ، وتوضيح المطلوب كتابياً هذه المرة، ومراجعة طريقة صياغتك للتعليمات",en:"Stop the wrong work, clarify in writing this time, and review how you phrase instructions"},
+    {ar:"إشراك مديره ليتولى توجيهه مستقبلاً",en:"Involve his manager to guide him in future"}],a:2},
+{c:"comm",q:{ar:"لديك خبر سيئ (تأخر تسليم مرحلة) يجب أن يصل للإدارة. الممارسة الأفضل:",en:"You have bad news (a milestone slip) that management must hear. Best practice:"},
+ o:[{ar:"الانتظار حتى تتأكد من كل الأرقام بنسبة 100% ثم الإبلاغ",en:"Wait until every number is 100% confirmed, then report"},
+    {ar:"الإبلاغ بالمشكلة في الاجتماع الدوري القادم لتوفير سياق كامل",en:"Raise it at the next periodic meeting for full context"},
+    {ar:"تخفيف وقع الخبر بعرض الجوانب الإيجابية أولاً وتأجيل التفاصيل",en:"Soften it by leading with positives and deferring the details"},
+    {ar:"الإبلاغ المبكر فور وضوح الاتجاه، مع الأسباب وخطة المعالجة والتاريخ المتوقع الجديد",en:"Report early once the trend is clear, with causes, a recovery plan, and the new expected date"}],a:3},
+{c:"comm",q:{ar:"في اجتماع، رفع زميل صوته عليك أمام الحضور أثناء خلاف فني. التصرف الأنضج:",en:"In a meeting, a colleague raises his voice at you in front of everyone during a technical disagreement. The most mature response:"},
+ o:[{ar:"الحفاظ على الهدوء وإعادة النقاش للنقطة الفنية، ثم حديث ثنائي معه بعد الاجتماع",en:"Stay calm, steer the discussion back to the technical point, then speak with him one-to-one after the meeting"},
+    {ar:"الرد بحزم وبنفس الحدة حتى لا يتكرر الموقف",en:"Push back just as firmly so it never happens again"},
+    {ar:"التوقف عن النقاش والانسحاب من الاجتماع",en:"Stop engaging and leave the meeting"},
+    {ar:"الطلب من رئيس الاجتماع تسجيل تجاوزه في المحضر",en:"Ask the chair to record his behavior in the minutes"}],a:0},
+{c:"team",q:{ar:"موظف جديد في فريقك يكرر نفس الأخطاء رغم شرحك له مرتين. الخطوة التالية الأفضل:",en:"A new team member repeats the same mistakes although you explained twice. The best next step:"},
+ o:[{ar:"إبلاغ مديره بأن أداءه دون المستوى قبل نهاية فترة التجربة",en:"Tell his manager he is underperforming before probation ends"},
+    {ar:"تغيير أسلوب النقل: شرح عملي تطبيقي وخطوات مكتوبة، ثم متابعة أول إنجاز مستقل له",en:"Change the transfer method: hands-on demonstration plus written steps, then supervise his first independent delivery"},
+    {ar:"إعادة توزيع مهامه الحساسة على بقية الفريق مؤقتاً",en:"Temporarily move his sensitive tasks to the rest of the team"},
+    {ar:"منحه وقتاً أطول ليتعلم بالملاحظة والمحاولة",en:"Give him more time to learn by observing and trying"}],a:1},
+{c:"team",q:{ar:"كُلفت بقيادة فريق عمل فيه زميل أقدم منك خبرة يتحفظ على توجيهاتك. الأسلوب الأنجح:",en:"You lead a task force including a colleague more senior in experience who resists your direction. The most successful approach:"},
+ o:[{ar:"استخدام صلاحيتك الرسمية وإلزامه بالتوجيهات",en:"Use your formal authority and oblige him to comply"},
+    {ar:"تجنب تكليفه بالمهام الجوهرية لتفادي الصدام",en:"Avoid assigning him core tasks to prevent friction"},
+    {ar:"إشراكه مبكراً في التخطيط والاستفادة من خبرته، مع وضوح أن القرار النهائي ضمن مسؤوليتك",en:"Involve him early in planning and leverage his experience, while being clear the final call is your responsibility"},
+    {ar:"رفع الأمر للإدارة لإعادة تشكيل الفريق",en:"Escalate to management to restructure the team"}],a:2},
+{c:"team",q:{ar:"فريقك مرهق من ضغط متواصل لأسابيع وبدأت الجودة تتأثر. تصرفك كعضو فاعل/قائد:",en:"Your team is worn out after weeks of sustained pressure and quality is slipping. As an active member/lead you:"},
+ o:[{ar:"طلب جهد إضافي مؤقت من الجميع حتى تنتهي الذروة",en:"Ask everyone for one more temporary push until the peak passes"},
+    {ar:"التركيز على إنجاز مهامك أنت بجودة عالية كقدوة",en:"Focus on delivering your own tasks at high quality as an example"},
+    {ar:"رفع طلب موارد إضافية والانتظار",en:"Request extra resources and wait"},
+    {ar:"إعادة ترتيب الأولويات وتوزيع الأحمال، ومصارحة الإدارة بالطاقة الحقيقية للفريق بأرقام",en:"Reprioritize and rebalance workloads, and give management an honest, numbers-based picture of real capacity"}],a:3},
+{c:"team",q:{ar:"اكتشفت قبل نهاية الدوام خطأً في عمل زميل غادر، وسيؤثر على تسليم الفريق صباحاً. الأفضل:",en:"Just before closing you find an error in a departed colleague's work that will hit tomorrow morning's team delivery. Best:"},
+ o:[{ar:"تصحيحه الآن بما يحفظ التسليم، وإبلاغه غداً بشفافية وبأسلوب زميل لزميل",en:"Fix it now to protect the delivery, and tell him transparently tomorrow, colleague to colleague"},
+    {ar:"الاتصال به ليعود أو يصححه عن بعد لأنه صاحب العمل",en:"Call him to return or fix it remotely since it is his work"},
+    {ar:"إبلاغ قائد الفريق ليقرر طريقة التصرف",en:"Inform the team lead to decide how to act"},
+    {ar:"ترك ملاحظة مكتوبة له ليصححه أول الصباح",en:"Leave him a written note to fix it first thing"}],a:0},
+{c:"team",q:{ar:"عضوان في فريقك بينهما حساسية شخصية بدأت تعطل التنسيق بينهما. دورك:",en:"Two team members have personal friction that is starting to block coordination. Your role:"},
+ o:[{ar:"فصل مهامهما تماماً بحيث لا يتقاطعان",en:"Separate their tasks completely so they never intersect"},
+    {ar:"جلسة مشتركة تعيد الاتفاق على قواعد التعامل المهني ونقاط التسليم بينهما، مع متابعة دورية",en:"A joint session re-establishing professional ground rules and handover points between them, with periodic follow-up"},
+    {ar:"إبلاغ الموارد البشرية لاتخاذ إجراء",en:"Refer it to HR for action"},
+    {ar:"تجاهل الأمر ما دام العمل يسير في النهاية",en:"Ignore it as long as the work eventually gets done"}],a:1},
+{c:"prob",q:{ar:"تعطل نظام أساسي وقت ذروة العمل وتوقفت معاملات القسم. أول تصرف صحيح:",en:"A core system fails at peak time and the department's transactions stop. The right first move:"},
+ o:[{ar:"محاولة إصلاح المشكلة بنفسك قبل إشغال المختصين",en:"Try fixing it yourself before bothering the specialists"},
+    {ar:"إبلاغ كل الموظفين بالتوقف حتى إشعار آخر",en:"Announce a full stop to all staff until further notice"},
+    {ar:"تفعيل إجراء بديل مؤقت يحفظ استمرارية العمل، مع تصعيد فوري للمختصين وإبلاغ المتأثرين بالوضع",en:"Activate a temporary workaround that keeps work moving, escalate immediately to the specialists, and inform those affected"},
+    {ar:"توثيق العطل بالتفصيل أولاً ثم التصعيد",en:"Document the failure in detail first, then escalate"}],a:2},
+{c:"prob",q:{ar:"أمامك حل سريع يعالج 70% من مشكلة عاجلة، وحل جذري يحتاج أسبوعين. القرار الأنسب:",en:"You have a quick fix covering 70% of an urgent problem, and a root fix needing two weeks. The soundest decision:"},
+ o:[{ar:"تنفيذ الجذري مباشرة لأن أنصاف الحلول تتراكم",en:"Go straight to the root fix — half measures pile up"},
+    {ar:"الاكتفاء بالسريع وإعادة النظر إذا تكررت المشكلة",en:"Apply the quick fix and revisit only if it recurs"},
+    {ar:"عرض الخيارين على الإدارة لتقرر",en:"Present both options to management to decide"},
+    {ar:"تطبيق السريع الآن لوقف الضرر، مع جدولة الجذري بمسؤول وتاريخ ومتابعة حتى الإغلاق",en:"Apply the quick fix now to stop the bleeding, and schedule the root fix with an owner, a date, and follow-up to closure"}],a:3},
+{c:"prob",q:{ar:"تقريران رسميان يعرضان رقمين متعارضين لنفس المؤشر وعليك اعتماد أحدهما اليوم. الأسلم:",en:"Two official reports show conflicting figures for the same metric and you must adopt one today. Safest course:"},
+ o:[{ar:"التحقق من مصدر كل رقم ومنهجية حسابه، واعتماد الأدق مع توثيق سبب الاختيار",en:"Verify each figure's source and calculation method, adopt the more reliable one, and document why"},
+    {ar:"اعتماد الأحدث تاريخاً لأنه يعكس آخر تحديث",en:"Adopt the most recent one as it reflects the latest update"},
+    {ar:"اعتماد متوسط الرقمين لتقليل الخطأ",en:"Average the two figures to reduce error"},
+    {ar:"تأجيل الاعتماد حتى يحسم مصدر ثالث",en:"Postpone adoption until a third source settles it"}],a:0},
+{c:"prob",q:{ar:"اتبعت الإجراء المعتمد حرفياً ومع ذلك فشلت العملية. الخطوة المهنية التالية:",en:"You followed the approved procedure to the letter, yet the process failed. The professional next step:"},
+ o:[{ar:"تكرار المحاولة بنفس الإجراء — قد يكون الفشل عارضاً",en:"Repeat with the same procedure — the failure may be incidental"},
+    {ar:"توثيق الحالة وتحليل الفجوة في الإجراء نفسه واقتراح تعديله عبر القناة الرسمية",en:"Document the case, analyze the gap in the procedure itself, and propose its amendment through the official channel"},
+    {ar:"تجاوز الإجراء والتصرف بخبرتك الشخصية",en:"Bypass the procedure and act on your own experience"},
+    {ar:"تحويل المهمة لزميل أكثر خبرة",en:"Hand the task to a more experienced colleague"}],a:1},
+{c:"time",q:{ar:"مهمتان عاجلتان بنفس الموعد النهائي من مديرين مختلفين ولا يتسع وقتك إلا لإحداهما. الأصح:",en:"Two urgent tasks share the same deadline from two different managers and you can only do one. The correct move:"},
+ o:[{ar:"البدء بالأعلى أثراً على العمل حسب تقديرك",en:"Start with the higher-impact one per your judgment"},
+    {ar:"تقسيم وقتك مناصفة بين المهمتين",en:"Split your time equally between both"},
+    {ar:"إخطار المديرين بالتعارض فوراً وطلب ترتيب أولوية متفق عليه بينهما",en:"Flag the conflict to both managers immediately and ask them to agree the priority order"},
+    {ar:"إنجاز مهمة مديرك المباشر أولاً بحكم التبعية",en:"Do your direct manager's task first by reporting line"}],a:2},
+{c:"time",q:{ar:"تقديرك المهني لمهمة 3 أيام عمل، ومديرك يطلب تسليمها غداً. التصرف الأكثر احترافية:",en:"Your professional estimate for a task is 3 working days; your manager wants it tomorrow. The most professional response:"},
+ o:[{ar:"القبول والعمل ليلاً لإثبات الالتزام",en:"Accept and work overnight to prove commitment"},
+    {ar:"القبول وتسليم ما يتيسر إنجازه غداً",en:"Accept and deliver whatever is ready tomorrow"},
+    {ar:"التوضيح بأن الجودة ستتأثر وترك القرار له دون بدائل",en:"Warn that quality will suffer and leave the decision to him with no alternatives"},
+    {ar:"عرض المقايضة بشفافية: ما الذي يمكن تسليمه غداً بجودة كاملة، وما يحتاج نطاقاً أقل أو دعماً إضافياً",en:"Offer the trade-off transparently: what can be fully delivered tomorrow, and what needs reduced scope or extra support"}],a:3},
+{c:"time",q:{ar:"مقاطعات متكررة من الزملاء تشتت إنجازك لمهمة تتطلب تركيزاً عميقاً. الحل العملي المتوازن:",en:"Frequent interruptions are fragmenting a deep-focus task. The balanced practical solution:"},
+ o:[{ar:"تخصيص فترات تركيز معلنة للفريق وفترات مفتوحة للأسئلة، مع قناة للطوارئ الحقيقية",en:"Announce protected focus blocks and open hours for questions, with a channel for true emergencies"},
+    {ar:"الإجابة الفورية على الجميع حفاظاً على التعاون",en:"Answer everyone immediately to preserve collaboration"},
+    {ar:"العمل من موقع آخر دون إخبار أحد",en:"Work from another location without telling anyone"},
+    {ar:"الطلب من المدير توجيه الزملاء بعدم مقاطعتك",en:"Ask the manager to instruct colleagues not to interrupt you"}],a:0},
+{c:"time",q:{ar:"منتصف الأسبوع اتضح أنك لن تلحق موعد تسليم الجمعة. التصرف المهني:",en:"Mid-week it becomes clear you will miss Friday's deadline. The professional move:"},
+ o:[{ar:"مواصلة العمل بأقصى جهد فقد تلحق الموعد في النهاية",en:"Keep pushing hard — you might still make it"},
+    {ar:"الإبلاغ الفوري مع خطة بديلة: أولويات معدلة، تسليم جزئي بالمهم أولاً، أو طلب دعم محدد",en:"Flag it immediately with an alternative plan: adjusted priorities, partial delivery of the critical part first, or a specific support request"},
+    {ar:"تجهيز مبررات التأخير وتقديمها يوم التسليم",en:"Prepare the delay justifications and present them on the due date"},
+    {ar:"تسليم نسخة غير مكتملة في الموعد واستكمالها لاحقاً",en:"Deliver an incomplete version on time and finish it later"}],a:1},
+{c:"eth",q:{ar:"طلب منك مسؤول تعديل رقم في تقرير ليظهر الأداء أفضل من الواقع. التصرف الصحيح:",en:"A superior asks you to adjust a figure in a report to make performance look better than reality. The right course:"},
+ o:[{ar:"التنفيذ لأن مسؤولية القرار تقع عليه وليست عليك",en:"Comply — the decision and its responsibility are his"},
+    {ar:"التنفيذ مع الاحتفاظ بنسخة من البيانات الأصلية لحمايتك",en:"Comply but keep a copy of the original data to protect yourself"},
+    {ar:"إيضاح تحفظك كتابياً واقتراح عرض الرقم الصحيح مع تفسيراته، والتصعيد وفق السياسة إذا أصر",en:"State your reservation in writing, propose presenting the true figure with its context, and escalate per policy if he insists"},
+    {ar:"الاعتذار شفهياً عن التنفيذ وترك الموضوع",en:"Verbally decline and drop the matter"}],a:2},
+{c:"eth",q:{ar:"اكتشفت زيادة ملموسة في راتبك هذا الشهر ناتجة عن خطأ واضح. التصرف السليم:",en:"You notice a clear overpayment in this month's salary due to an obvious error. The sound action:"},
+ o:[{ar:"الانتظار — إن كان خطأً فسيكتشفه النظام ويصححه",en:"Wait — if it is an error the system will catch and correct it"},
+    {ar:"السؤال بين الزملاء أولاً هل تكرر معهم الأمر",en:"Ask colleagues first whether it happened to them too"},
+    {ar:"اعتباره تسوية عن جهود سابقة غير معوضة",en:"Treat it as overdue compensation for past efforts"},
+    {ar:"إبلاغ الموارد البشرية/المالية فوراً وتسوية المبلغ وفق إجراءاتهم",en:"Notify HR/Finance immediately and settle the amount per their procedure"}],a:3},
+{c:"eth",q:{ar:"زميل مقرب يطلب الاطلاع على مستندات سرية لدى قسمك «للاستئناس» في عمله. الموقف الصحيح:",en:"A close colleague asks to see confidential documents held by your department, just for reference in his work. The correct stance:"},
+ o:[{ar:"الاعتذار بلباقة وتوجيهه للقناة الرسمية لطلب صلاحية الاطلاع",en:"Politely decline and direct him to the official channel to request access"},
+    {ar:"مشاركة الأجزاء التي تراها أنت غير حساسة فقط",en:"Share only the parts you personally judge non-sensitive"},
+    {ar:"إطلاعه شفهياً على الفكرة العامة دون تسليم مستندات",en:"Brief him verbally on the gist without handing over documents"},
+    {ar:"استشارة زميل أقدم في القسم ثم التصرف",en:"Check with a senior colleague in the department then act"}],a:0},
+{c:"eth",q:{ar:"لاحظت في الموقع ممارسة شائعة ومتعارفاً عليها لكنها تخالف السياسة المكتوبة. الموقف المهني:",en:"On site you notice a common, accepted practice that contradicts the written policy. The professional stance:"},
+ o:[{ar:"اتباع العرف السائد لأن الجميع يعمل به منذ سنوات",en:"Follow the norm — everyone has worked this way for years"},
+    {ar:"الالتزام بالسياسة وإثارة النقطة رسمياً: إما تحديث السياسة أو تصحيح الممارسة",en:"Comply with the policy and raise the point formally: either the policy gets updated or the practice gets corrected"},
+    {ar:"تطبيق السياسة على نفسك دون فتح الموضوع",en:"Apply the policy yourself without opening the subject"},
+    {ar:"انتظار أن يثيرها شخص أعلى صلاحية",en:"Wait for someone more senior to raise it"}],a:1}
+];
+
+
+const DEPT={
+proj:[
+{c:"job",q:{ar:"بالقيمة المكتسبة: AC = 1.2 مليون، EV = 1.0 مليون. مؤشر CPI يخبرك أن المشروع:",en:"Earned Value: AC = 1.2M, EV = 1.0M. The CPI tells you the project is:"},
+ o:[{ar:"يتجاوز الميزانية (CPI ≈ 0.83) — كل دينار منفق ينتج 0.83 دينار عمل",en:"Over budget (CPI ≈ 0.83) — every dinar spent produces 0.83 dinars of work"},
+    {ar:"يوفر في الميزانية بنسبة 17%",en:"Under budget by 17%"},
+    {ar:"متأخر زمنياً بنسبة 20%",en:"Behind schedule by 20%"},
+    {ar:"ضمن الميزانية لأن الفرق أقل من 25%",en:"Within budget since the gap is under 25%"}],a:0},
+{c:"job",q:{ar:"متى يُعاد اعتماد الجدول الزمني المرجعي (Re-Baseline) بشكل سليم؟",en:"When is re-baselining the programme legitimate?"},
+ o:[{ar:"كلما تأخر المشروع لتحسين صورة التقارير",en:"Whenever the project slips, to improve how reports look"},
+    {ar:"بعد تغيير جوهري معتمد رسمياً (أمر تغييري/تمديد) وبموافقة أطراف العقد",en:"After a formally approved fundamental change (variation/EOT) and with the contract parties' consent"},
+    {ar:"شهرياً مع كل تحديث دوري",en:"Monthly with every periodic update"},
+    {ar:"عند طلب المقاول من الباطن",en:"Upon the subcontractor's request"}],a:1},
+{c:"job",q:{ar:"أنسب منهجية لإثبات أثر تأخير حدث أثناء سير التنفيذ (مع مستندات معاصرة):",en:"The most appropriate method to demonstrate a delay impact during execution (with contemporaneous records):"},
+ o:[{ar:"المقارنة البسيطة بين الجدول المخطط والفعلي في نهاية المشروع",en:"A simple as-planned vs as-built comparison at project end"},
+    {ar:"خصم مدة التأخير من إجمالي الفائض",en:"Deducting the delay duration from total float"},
+    {ar:"تحليل الأثر الزمني (Time Impact Analysis) بإدراج حدث التأخير في الجدول المحدث وقت حدوثه",en:"Time Impact Analysis — inserting the delay event into the updated programme current at the time it occurred"},
+    {ar:"تقدير نسبة التأخير من تقارير الموقع اليومية فقط",en:"Estimating the delay percentage from daily reports alone"}],a:2},
+{c:"job",q:{ar:"مخاطرة في سجل المخاطر تحولت لاحتمال مرتفع وأثر مرتفع. الإدارة السليمة لها:",en:"A risk in the register has become high-probability and high-impact. Sound management of it:"},
+ o:[{ar:"إبقاؤها قيد الملاحظة حتى تقع فعلاً",en:"Keep observing it until it actually materializes"},
+    {ar:"الاكتفاء برفعها في تقرير الشهر",en:"Just flag it in the monthly report"},
+    {ar:"تحميلها للمقاول من الباطن تعاقدياً",en:"Contractually pass it to the subcontractor"},
+    {ar:"خطة استجابة محددة بمالك مسؤول وإجراءات تخفيف ومبالغ احتياطية، وتصعيدها للجنة المشروع",en:"A defined response plan with an owner, mitigations, contingency, and escalation to the project committee"}],a:3},
+{c:"job",q:{ar:"مقاول باطن متعثر في نشاط على المسار الحرج رغم الاجتماعات المتكررة. التصرف التعاقدي السليم:",en:"A subcontractor keeps failing on a critical-path activity despite repeated meetings. The contractually sound action:"},
+ o:[{ar:"تفعيل الإنذارات التعاقدية الموثقة وفق العقد، مع تجهيز خطة بديلة (موارد إضافية/مقاول مساند) بالتوازي",en:"Activate documented contractual notices per the agreement while preparing a parallel fallback (supplementary resources/another contractor)"},
+    {ar:"سحب الأعمال منه فوراً دون إجراءات لتدارك الوقت",en:"Pull the works from him immediately without process to save time"},
+    {ar:"الاستمرار في الاجتماعات لأن الإنذارات تفسد العلاقة",en:"Keep holding meetings — notices would damage the relationship"},
+    {ar:"حجب كل مستحقاته حتى يلتزم",en:"Withhold all his payments until he complies"}],a:0},
+{c:"job",q:{ar:"خصم الاستشاري كميات من مستخلصك الشهري وأنت ترى القياس صحيحاً. التعامل الأمثل:",en:"The consultant cut quantities from your monthly certificate and you believe your measurement is right. Optimal handling:"},
+ o:[{ar:"قبول الخصم وتعويضه في مستخلصات قادمة",en:"Accept the cut and recover it in later certificates"},
+    {ar:"تفنيد موثق بأسس القياس والمستندات خلال المدة التعاقدية، مع تسجيل تحفظ رسمي يحفظ حقك",en:"A documented rebuttal with measurement bases and records within the contractual period, plus a formal reservation protecting your entitlement"},
+    {ar:"تصعيد مباشر للمالك متجاوزاً الاستشاري",en:"Escalate directly to the owner, bypassing the consultant"},
+    {ar:"إيقاف الأعمال حتى يُصرف المبلغ كاملاً",en:"Suspend works until the full amount is paid"}],a:1},
+{c:"job",q:{ar:"أصدر ممثل الاستشاري توجيهاً شفهياً في الموقع بعمل إضافي ملموس. قبل التنفيذ يجب:",en:"The consultant's representative verbally instructs significant additional work on site. Before executing you must:"},
+ o:[{ar:"التنفيذ فوراً — توجيهات الاستشاري ملزمة بأي صيغة",en:"Execute immediately — the consultant's instructions bind in any form"},
+    {ar:"رفض التنفيذ حتى صدور أمر تغييري كامل مسعّر",en:"Refuse until a fully priced variation order is issued"},
+    {ar:"طلب تأكيد كتابي (تعليمات موقع/CVI) وتسجيل الموارد والتكاليف من اليوم الأول حفظاً للحق",en:"Request written confirmation (site instruction/CVI) and log resources and costs from day one to protect entitlement"},
+    {ar:"تنفيذ العمل وتسعيره في نهاية المشروع",en:"Do the work and price it at project end"}],a:2},
+{c:"job",q:{ar:"متطلبات التسليم الابتدائي (Substantial Completion) تشمل عادة:",en:"Substantial completion requirements typically include:"},
+ o:[{ar:"إخلاء الموقع من العمالة والمعدات فقط",en:"Just demobilizing labor and equipment"},
+    {ar:"سداد كل مستحقات الموردين",en:"Settling all supplier dues"},
+    {ar:"تقديم المستخلص الختامي",en:"Submitting the final account"},
+    {ar:"إغلاق الملاحظات الجوهرية (Snag List) وتسليم As-Built وكتيبات التشغيل والصيانة وشهادات الاختبارات",en:"Closing material snags and delivering as-builts, O&M manuals, and testing certificates"}],a:3},
+{c:"job",q:{ar:"نشاط في الجدول الزمني قيمة الفائض الكلي له (Total Float) = صفر. ماذا يعني ذلك؟",en:"An activity has Total Float = zero. What does that mean?"},
+ o:[{ar:"النشاط على المسار الحرج وأي تأخير فيه يؤخر إنهاء المشروع",en:"It is on the critical path; any delay in it delays project completion"},
+    {ar:"النشاط يمكن تأجيله دون أثر على المشروع",en:"It can be postponed with no impact on the project"},
+    {ar:"النشاط منخفض التكلفة",en:"It is a low-cost activity"},
+    {ar:"النشاط مكتمل بالفعل",en:"It is already complete"}],a:0},
+{c:"job",q:{ar:"بمنهجية القيمة المكتسبة: قيمة العمل المنجز (EV) = 800 ألف، والقيمة المخططة (PV) = مليون. مؤشر أداء الجدول SPI يعني أن المشروع:",en:"Earned Value: EV = 800k, PV = 1,000k. The SPI tells you the project is:"},
+ o:[{ar:"متقدم عن الجدول بنسبة 25%",en:"Ahead of schedule by 25%"},
+    {ar:"متأخر عن الخطة (SPI = 0.8) بما يعادل 20% من العمل المخطط",en:"Behind plan (SPI = 0.8), about 20% of planned work"},
+    {ar:"ضمن الميزانية تماماً",en:"Exactly on budget"},
+    {ar:"لا يمكن الحكم دون التكلفة الفعلية",en:"Cannot be judged without actual cost"}],a:1},
+{c:"job",q:{ar:"الفرق الجوهري بين تسريع المشروع بالتوازي (Fast-Tracking) وبضغط المدد (Crashing):",en:"The key difference between Fast-Tracking and Crashing:"},
+ o:[{ar:"لا فرق — كلاهما إضافة عمالة",en:"No difference — both add manpower"},
+    {ar:"الضغط يقلل الجودة دائماً والتوازي لا يؤثر",en:"Crashing always reduces quality; fast-tracking never does"},
+    {ar:"التوازي ينفذ أنشطة متتابعة بالتزامن ويزيد المخاطر، والضغط يضيف موارد بتكلفة إضافية",en:"Fast-tracking overlaps sequential activities (higher risk); crashing adds resources at extra cost"},
+    {ar:"التوازي يخص التصميم فقط",en:"Fast-tracking applies to design only"}],a:2},
+{c:"job",q:{ar:"شرط أساسي لقبول مطالبة تمديد مدة (EOT) للمقاول:",en:"A fundamental condition for accepting a contractor's EOT claim:"},
+ o:[{ar:"أن يكون المشروع متأخراً لأي سبب",en:"The project being late for any reason"},
+    {ar:"موافقة المقاول من الباطن",en:"The subcontractor's approval"},
+    {ar:"تقديمها بعد التسليم النهائي",en:"Submitting it after final handover"},
+    {ar:"إثبات أن سبب التأخير خارج مسؤوليته ويؤثر على المسار الحرج مع الإخطار في المدد التعاقدية",en:"Proving the delay cause is not his responsibility, impacts the critical path, and notices were given within contractual time limits"}],a:3},
+{c:"job",q:{ar:"التأخير المتزامن (Concurrent Delay) من المالك والمقاول معاً يعالج تعاقدياً في الغالب بـ:",en:"Concurrent delay caused by both owner and contractor is typically treated as:"},
+ o:[{ar:"تمديد مدة دون تعويض تكاليف (Time but no money)",en:"Time extension without cost compensation (time but no money)"},
+    {ar:"تعويض كامل للمقاول",en:"Full compensation to the contractor"},
+    {ar:"غرامات تأخير فورية",en:"Immediate delay penalties"},
+    {ar:"إنهاء العقد",en:"Contract termination"}],a:0},
+{c:"job",q:{ar:"صدر تقرير عدم مطابقة (NCR) لأعمال منفذة. الإغلاق الصحيح يتطلب:",en:"An NCR was issued for executed works. Proper close-out requires:"},
+ o:[{ar:"إزالة الأعمال دائماً وإعادة التنفيذ",en:"Always demolishing and redoing the works"},
+    {ar:"معالجة معتمدة وإجراء تصحيحياً يمنع التكرار وتوثيق الإغلاق مع الاستشاري",en:"An approved disposition, corrective action preventing recurrence, and documented close-out with the consultant"},
+    {ar:"خصماً مالياً من المقاول فقط",en:"Only a financial deduction from the contractor"},
+    {ar:"تجاهله إذا كانت الأعمال مقبولة شكلياً",en:"Ignoring it if the works look acceptable"}],a:1},
+{c:"job",q:{ar:"المبلغ الاحتياطي (Provisional Sum) في جدول الكميات هو:",en:"A Provisional Sum in the BOQ is:"},
+ o:[{ar:"ربح المقاول المضمون",en:"The contractor's guaranteed profit"},
+    {ar:"محتجزات إضافية",en:"Additional retention"},
+    {ar:"مبلغ مخصص لأعمال غير محددة بالكامل عند التعاقد يُصرف بتعليمات المهندس وقد لا يُستخدم كلياً",en:"An allowance for works not fully defined at contract stage, expended on the engineer's instruction and possibly not fully used"},
+    {ar:"غرامة تأخير محتملة",en:"A potential delay penalty"}],a:2},
+{c:"job",q:{ar:"جدول الثلاثة أسابيع القادمة (3-Week Look-Ahead) يستخدم أساساً لـ:",en:"A 3-week look-ahead schedule is mainly used to:"},
+ o:[{ar:"استبدال الجدول التعاقدي",en:"Replace the contract baseline programme"},
+    {ar:"حساب غرامات التأخير",en:"Calculate delay penalties"},
+    {ar:"توثيق الأعمال المنجزة فقط",en:"Record completed works only"},
+    {ar:"التخطيط التشغيلي قصير المدى وتنسيق الموارد والمواد والتصاريح للأنشطة القادمة",en:"Short-term operational planning and coordinating resources, materials, and permits for upcoming activities"}],a:3}
+],
+fin:[
+{c:"job",q:{ar:"دفعة مقدمة 10% بضمان بنكي، تُستهلك من المستخلصات. المعالجة الصحيحة شهرياً:",en:"A 10% advance payment against a bank guarantee, recovered through certificates. The correct monthly treatment:"},
+ o:[{ar:"خصم نسبة الاستهلاك من كل مستخلص وتخفيض قيمة ضمان الدفعة تدريجياً بالتوازي",en:"Deduct the recovery portion from each certificate and progressively reduce the advance guarantee value in parallel"},
+    {ar:"خصم الدفعة كاملة من أول مستخلص",en:"Recover the full advance from the first certificate"},
+    {ar:"إبقاء الضمان بكامل قيمته حتى نهاية المشروع",en:"Keep the guarantee at full value until project end"},
+    {ar:"تسجيل الدفعة إيراداً عند استلامها",en:"Book the advance as revenue on receipt"}],a:0},
+{c:"job",q:{ar:"مراجعة ربع سنوية رفعت التكلفة المتوقعة لإتمام عقد (EAC) بشكل جوهري. الأثر المحاسبي الفوري:",en:"A quarterly review materially raises a contract's estimate at completion (EAC). The immediate accounting effect:"},
+ o:[{ar:"لا أثر حتى نهاية السنة المالية",en:"No effect until year-end"},
+    {ar:"إعادة احتساب نسبة الإنجاز والاعتراف بأثر التغيير فوراً في الفترة الجارية (Catch-up)",en:"Recompute percentage of completion and recognize the change's effect immediately in the current period (catch-up)"},
+    {ar:"توزيع الأثر بالتساوي على الفترات المتبقية",en:"Spread the effect evenly over remaining periods"},
+    {ar:"تجميد الاعتراف بالإيراد مؤقتاً",en:"Temporarily freeze revenue recognition"}],a:1},
+{c:"job",q:{ar:"الشركة تتعامل مع مورد مملوك لأحد أعضاء مجلس الإدارة. المتطلب المحاسبي والرقابي:",en:"The company deals with a supplier owned by a board member. The accounting and governance requirement:"},
+ o:[{ar:"إيقاف التعامل معه نهائياً بأي حال",en:"Cease dealing with him entirely in all cases"},
+    {ar:"لا متطلب خاص ما دامت الأسعار جيدة",en:"No special requirement as long as prices are good"},
+    {ar:"الإفصاح عنه كطرف ذي علاقة وضمان أن شروط التعامل بشروط السوق المحايدة وباعتمادات مستقلة",en:"Disclose it as a related party and ensure arm's-length terms with independent approvals"},
+    {ar:"معاملته كأي مورد مع خصم إضافي",en:"Treat him like any supplier but request an extra discount"}],a:2},
+{c:"job",q:{ar:"الأنسب لتمويل رأس المال العامل في شركة مقاولات تتأخر مستخلصاتها 60-90 يوماً:",en:"Best suited to fund working capital in a contractor whose certificates pay in 60-90 days:"},
+ o:[{ar:"قرض طويل الأجل بضمان أصول ثابتة",en:"A long-term loan secured on fixed assets"},
+    {ar:"زيادة رأس المال فوراً",en:"An immediate capital increase"},
+    {ar:"بيع معدات وإعادة استئجارها",en:"Selling equipment and leasing it back"},
+    {ar:"تسهيلات دوارة قصيرة الأجل مرتبطة بدورة المستخلصات (تمويل ذمم/خصم شيكات) بسقوف مدروسة",en:"Short-term revolving facilities tied to the certificate cycle (receivables finance/cheque discounting) with studied limits"}],a:3},
+{c:"job",q:{ar:"توريدات جوهرية مسعّرة بالدولار وعقدك بالدينار. الإدارة السليمة لمخاطرة الصرف:",en:"Major supplies are priced in USD while your contract is in KWD. Sound FX risk management:"},
+ o:[{ar:"تثبيت السعر مع المورد أو تغطية تحوطية معتمدة من الإدارة، وتسعير المخاطرة المتبقية في العطاءات القادمة",en:"Fix prices with the supplier or use management-approved hedging, and price residual risk into future bids"},
+    {ar:"انتظار تحسن سعر الصرف قبل الشراء",en:"Wait for the rate to improve before buying"},
+    {ar:"الشراء الفوري لكل احتياجات المشروع دفعة واحدة دائماً",en:"Always buy the project's entire needs upfront in one go"},
+    {ar:"تجاهلها لأن تقلبات الدينار محدودة",en:"Ignore it — the dinar barely moves"}],a:0},
+{c:"job",q:{ar:"أنسب أساس لإهلاك معدات إنشائية ثقيلة يتفاوت تشغيلها بشدة بين المشاريع:",en:"The most suitable depreciation basis for heavy plant whose usage varies widely across projects:"},
+ o:[{ar:"القسط الثابت دائماً لسهولته",en:"Always straight-line for simplicity"},
+    {ar:"وحدات الإنتاج/ساعات التشغيل لأنها تربط الاستهلاك بالاستخدام الفعلي وتحمل المشاريع تكلفتها العادلة",en:"Units-of-production/operating hours, matching depreciation to actual use and charging projects their fair cost"},
+    {ar:"القسط المتناقص لتسريع الاستهلاك",en:"Declining balance to accelerate the charge"},
+    {ar:"عدم الإهلاك في فترات التوقف",en:"No depreciation during idle periods"}],a:1},
+{c:"job",q:{ar:"محتجزات مقاولي الباطن لديك تُدار سليماً عبر:",en:"Retentions you hold from subcontractors are soundly managed by:"},
+ o:[{ar:"اعتبارها وفراً يحسّن نتيجة المشروع",en:"Treating them as savings improving project margin"},
+    {ar:"ردّها فور انتهاء أعمال كل باطن مباشرة",en:"Releasing them as soon as each subcontractor finishes"},
+    {ar:"تسجيلها التزاماً وردّها وفق شروط Back-to-Back المرتبطة بفترة الضمان وردّ محتجزاتك أنت",en:"Recording them as a liability and releasing per back-to-back terms tied to the defects period and your own retention release"},
+    {ar:"استخدامها لتمويل مشاريع أخرى دون قيد",en:"Using them freely to fund other projects"}],a:2},
+{c:"job",q:{ar:"المدقق الخارجي طلب مخصصاً جوهرياً يخفض ربح السنة، والإدارة التنفيذية متحفظة. دورك كمحاسب مسؤول:",en:"The external auditor requires a material provision reducing profit; executive management resists. Your role as the responsible accountant:"},
+ o:[{ar:"تسجيل ما تطلبه الإدارة لأنها صاحبة القرار",en:"Book what management wants — it is their call"},
+    {ar:"تأجيل الموضوع للسنة القادمة",en:"Defer the matter to next year"},
+    {ar:"تسجيل نصف المخصص كحل وسط",en:"Book half the provision as a compromise"},
+    {ar:"عرض الأسس الفنية والمعيار المحاسبي كتابياً وتسوية الخلاف عبر الإدارة العليا/لجنة التدقيق",en:"Present the technical basis and the accounting standard in writing and resolve it through senior management/the audit committee"}],a:3},
+{c:"job",q:{ar:"عقد قيمته مليون د.ك، التكلفة المتكبدة 400 ألف والتكلفة الكلية المتوقعة 800 ألف. وفق نسبة الإنجاز، الإيراد المعترف به =",en:"Contract value KD 1,000k; cost incurred 400k; total expected cost 800k. Under percentage-of-completion, recognized revenue ="},
+ o:[{ar:"500 ألف د.ك (نسبة إنجاز 50%)",en:"KD 500k (50% completion)"},
+    {ar:"400 ألف د.ك",en:"KD 400k"},
+    {ar:"800 ألف د.ك",en:"KD 800k"},
+    {ar:"مليون د.ك",en:"KD 1,000k"}],a:0},
+{c:"job",q:{ar:"الأعمال المنفذة المعترف بإيرادها وتتجاوز ما تم فوترته للعميل تظهر في المركز المالي كـ:",en:"Recognized work exceeding amounts billed to the client appears in the balance sheet as:"},
+ o:[{ar:"التزام عقد",en:"A contract liability"},
+    {ar:"أصل عقد (إيراد غير مفوتر)",en:"A contract asset (unbilled revenue)"},
+    {ar:"إيراد مؤجل",en:"Deferred revenue"},
+    {ar:"احتياطي رأسمالي",en:"A capital reserve"}],a:1},
+{c:"job",q:{ar:"عقد مقاولة تشير تقديراته المحدثة إلى خسارة متوقعة في نهايته. المعالجة الصحيحة:",en:"Updated estimates show a contract will end at a loss. The correct treatment:"},
+ o:[{ar:"توزيع الخسارة على السنوات المتبقية",en:"Spread the loss over remaining years"},
+    {ar:"انتظار اكتمال العقد لإثباتها",en:"Wait until completion to recognize it"},
+    {ar:"الاعتراف بكامل الخسارة المتوقعة فوراً كمخصص",en:"Recognize the full expected loss immediately as a provision"},
+    {ar:"إقفال العقد محاسبياً",en:"Close the contract in the books"}],a:2},
+{c:"job",q:{ar:"خطاب ضمان حسن التنفيذ (Performance Bond) الصادر عن البنك لصالح العميل يعالج في دفاتر الشركة كـ:",en:"A performance bond issued by the bank in the client's favor is treated in the company's books as:"},
+ o:[{ar:"مصروف يستهلك على مدة العقد",en:"An expense amortized over the contract"},
+    {ar:"أصل ثابت",en:"A fixed asset"},
+    {ar:"إيراد مؤجل",en:"Deferred revenue"},
+    {ar:"التزام محتمل يُفصح عنه (مع رسوم الإصدار كمصروف)",en:"A contingent liability disclosed in notes (with issuance fees expensed)"}],a:3},
+{c:"job",q:{ar:"مستخلص معتمد متأخر سداده 120 يوماً عن استحقاقه. الإجراء المحاسبي السليم:",en:"An approved payment certificate is 120 days past due. The sound accounting action:"},
+ o:[{ar:"تقييم مخصص الخسائر الائتمانية المتوقعة (ECL) مع تصعيد التحصيل",en:"Assess an expected credit loss (ECL) provision while escalating collection"},
+    {ar:"إلغاء الإيراد المسجل",en:"Reverse the recorded revenue"},
+    {ar:"تحويله لأصل ثابت",en:"Reclassify it as a fixed asset"},
+    {ar:"لا شيء حتى 365 يوماً",en:"Nothing until 365 days"}],a:0},
+{c:"job",q:{ar:"التكاليف غير المباشرة المشتركة (Overheads) توزع على المشاريع بشكل سليم وفق:",en:"Shared indirect costs (overheads) are properly allocated to projects based on:"},
+ o:[{ar:"بالتساوي على كل المشاريع دائماً",en:"Always equally across all projects"},
+    {ar:"أساس تحميل مدروس (نسبة التكلفة المباشرة أو ساعات العمل) يطبق باتساق",en:"A studied allocation basis (direct cost ratio or labor hours) applied consistently"},
+    {ar:"على المشروع الأكبر فقط",en:"To the largest project only"},
+    {ar:"حسب رغبة مدير كل مشروع",en:"Per each project manager's preference"}],a:1},
+{c:"job",q:{ar:"وصلت فواتير مورد في 5 يوليو عن أعمال نُفذت في يونيو، والإقفال الشهري ليونيو لم يصدر بعد. التصرف الصحيح:",en:"Supplier invoices arrived July 5 for works performed in June; June close isn't issued yet. Correct treatment:"},
+ o:[{ar:"تسجيلها في يوليو لأن الفاتورة بتاريخه",en:"Record in July since the invoice is dated July"},
+    {ar:"تجاهلها حتى السداد",en:"Ignore until payment"},
+    {ar:"تسجيل استحقاق (Accrual) ضمن تكاليف يونيو لتحقيق مبدأ المقابلة",en:"Record an accrual in June costs to satisfy the matching principle"},
+    {ar:"تسجيلها كمصروف مقدم",en:"Record as a prepaid expense"}],a:2},
+{c:"job",q:{ar:"أهم عناصر التنبؤ بالتدفق النقدي في شركة مقاولات:",en:"The most critical elements of a contracting company's cash flow forecast:"},
+ o:[{ar:"أسعار الأسهم وأسعار الفائدة العالمية",en:"Stock prices and global interest rates"},
+    {ar:"الإيجارات والمصاريف الإدارية فقط",en:"Rent and admin expenses only"},
+    {ar:"رواتب الإدارة العليا",en:"Top management salaries"},
+    {ar:"توقيت تحصيل المستخلصات والمحتجزات مقابل مدفوعات الموردين والرواتب والضمانات",en:"Timing of certificate collections and retentions versus supplier payments, payroll, and bonds"}],a:3}
+],
+hr:[
+{c:"job",q:{ar:"وفق قانون العمل الكويتي، إنهاء خدمة العامل دون سبب مشروع (الفصل التعسفي) يرتب:",en:"Under Kuwait Labor Law, terminating a worker without legitimate cause (arbitrary dismissal) entails:"},
+ o:[{ar:"تعويضاً عن الفصل التعسفي يضاف إلى مستحقاته من مكافأة وإجازات وبدل إخطار",en:"Arbitrary-dismissal compensation in addition to his indemnity, leave balance, and notice pay"},
+    {ar:"مستحقاته العادية فقط دون أي إضافة",en:"His normal entitlements only, nothing more"},
+    {ar:"حرمانه من مكافأة نهاية الخدمة",en:"Forfeiture of his end-of-service indemnity"},
+    {ar:"لا شيء إذا كان في فترة التجربة الممددة",en:"Nothing if he is in an extended probation"}],a:0},
+{c:"job",q:{ar:"العقد محدد المدة وفق قانون العمل الكويتي:",en:"A fixed-term contract under Kuwait Labor Law:"},
+ o:[{ar:"لا حد أقصى لمدته",en:"Has no maximum duration"},
+    {ar:"لا تزيد مدته على خمس سنوات قابلة للتجديد باتفاق الطرفين",en:"May not exceed five years, renewable by mutual agreement"},
+    {ar:"أقصاه سنة واحدة غير قابلة للتجديد",en:"Is capped at one non-renewable year"},
+    {ar:"يتحول تلقائياً لغير محدد بعد 3 سنوات",en:"Automatically becomes indefinite after 3 years"}],a:1},
+{c:"job",q:{ar:"نظام تظلمات فعال داخل الشركة يشترط أساساً:",en:"An effective internal grievance system fundamentally requires:"},
+ o:[{ar:"أن تمر كل الشكاوى عبر المدير المباشر حصراً",en:"All complaints routed exclusively through the direct manager"},
+    {ar:"الاكتفاء بصندوق شكاوى ورقي",en:"A paper complaints box is sufficient"},
+    {ar:"قنوات متعددة، حماية صريحة من الانتقام، مدداً محددة للرد، وتوثيقاً يسمح بقياس الأنماط",en:"Multiple channels, explicit anti-retaliation protection, defined response times, and documentation enabling pattern analysis"},
+    {ar:"إحالة كل الشكاوى مباشرة للإدارة العليا",en:"Referring every complaint straight to top management"}],a:2},
+{c:"job",q:{ar:"معدل الغياب (Absenteeism Rate) يُحسب بقسمة:",en:"Absenteeism rate is calculated by dividing:"},
+ o:[{ar:"عدد الغائبين اليوم ÷ الحضور",en:"Today's absentees ÷ attendees"},
+    {ar:"أيام الإجازات السنوية ÷ أيام السنة",en:"Annual leave days ÷ days in the year"},
+    {ar:"ساعات العمل الإضافي ÷ الساعات الأصلية",en:"Overtime hours ÷ base hours"},
+    {ar:"أيام الغياب غير المخطط ÷ أيام العمل المتاحة × 100 خلال الفترة",en:"Unplanned absence days ÷ available working days × 100 for the period"}],a:3},
+{c:"job",q:{ar:"في المقابلات المبنية على الكفاءات، نموذج STAR يستخدم لـ:",en:"In competency-based interviews, the STAR model is used to:"},
+ o:[{ar:"استخراج سلوك فعلي سابق: موقف، مهمة، تصرف، نتيجة — بدلاً من إجابات نظرية",en:"Elicit real past behavior: Situation, Task, Action, Result — instead of theoretical answers"},
+    {ar:"تقييم المظهر واللباقة في المقابلة",en:"Assess appearance and poise in the interview"},
+    {ar:"قياس سرعة البديهة بأسئلة ألغاز",en:"Measure quick wit with puzzle questions"},
+    {ar:"التفاوض على الراتب بطريقة منظمة",en:"Negotiate salary in a structured way"}],a:0},
+{c:"job",q:{ar:"معيار الأربعة أخماس (4/5 - 80%) في الاختيار والتوظيف يستخدم لرصد:",en:"The four-fifths (80%) rule in selection is used to detect:"},
+ o:[{ar:"جودة مصادر الاستقطاب",en:"Sourcing channel quality"},
+    {ar:"الأثر التمييزي غير المقصود: إذا قلت نسبة اجتياز فئة عن 80% من نسبة الفئة الأعلى وجب مراجعة أدوات الاختيار",en:"Unintended adverse impact: if one group's pass rate falls below 80% of the highest group's, the selection tools must be reviewed"},
+    {ar:"نسبة قبول العروض الوظيفية",en:"The offer acceptance rate"},
+    {ar:"التزام المرشحين بمواعيد المقابلات",en:"Candidates' punctuality at interviews"}],a:1},
+{c:"job",q:{ar:"عند تصميم هيكل الرواتب، المدى النموذجي لاتساع نطاق الدرجة (Range Spread) للوظائف الإشرافية والمتخصصة:",en:"In salary structure design, the typical range spread for supervisory/professional grades:"},
+ o:[{ar:"5-10% لضمان العدالة المطلقة",en:"5-10% to guarantee absolute equity"},
+    {ar:"100% فأكثر لإتاحة مرونة كاملة",en:"100%+ for full flexibility"},
+    {ar:"حوالي 40-60% بين بداية النطاق ونهايته، بتدرج أوسع كلما ارتفعت الدرجة",en:"Around 40-60% from range minimum to maximum, widening at higher grades"},
+    {ar:"لا توجد ممارسة معيارية في ذلك",en:"There is no standard practice"}],a:2},
+{c:"job",q:{ar:"تحليل بيانات الدوران أظهر أن أغلب المغادرين يستقيلون خلال أول 90 يوماً. المؤشر الأرجح:",en:"Turnover analytics show most leavers resign within their first 90 days. The most likely indicator:"},
+ o:[{ar:"أن سوق العمل مضطرب هذا العام",en:"A turbulent job market this year"},
+    {ar:"أن الرواتب أقل من السوق حتماً",en:"Salaries are certainly below market"},
+    {ar:"أن جيل الموظفين الجدد غير صبور",en:"New-generation employees lack patience"},
+    {ar:"خلل في الاختيار أو الواقعية في عرض الوظيفة أو برنامج التهيئة — ويحتاج مراجعة سلسلة التوظيف كاملة",en:"A flaw in selection, realistic job preview, or onboarding — the full hiring chain needs review"}],a:3},
+{c:"job",q:{ar:"مكافأة نهاية الخدمة للعامل بأجر شهري وفق قانون العمل الكويتي تحسب بواقع:",en:"End-of-service indemnity for a monthly-paid worker under Kuwait Labor Law is:"},
+ o:[{ar:"15 يوماً عن كل سنة من السنوات الخمس الأولى وشهر عن كل سنة تالية (بحد أقصى أجر سنة ونصف)",en:"15 days per year for the first five years and one month per year thereafter (capped at 18 months' pay)"},
+    {ar:"شهر عن كل سنة من أول سنة",en:"One month per year from year one"},
+    {ar:"10 أيام عن كل سنة خدمة",en:"10 days per each service year"},
+    {ar:"راتب سنة كاملة مهما بلغت الخدمة",en:"A full year's salary regardless of service"}],a:0},
+{c:"job",q:{ar:"موظف استقال بعد 6 سنوات خدمة (عقد غير محدد المدة). استحقاقه من مكافأة نهاية الخدمة:",en:"An employee resigns after 6 years (indefinite contract). His indemnity entitlement:"},
+ o:[{ar:"لا يستحق شيئاً",en:"Nothing"},
+    {ar:"ثلثا المكافأة (الخدمة بين 5 و10 سنوات)",en:"Two-thirds of the indemnity (service between 5 and 10 years)"},
+    {ar:"نصف المكافأة",en:"Half the indemnity"},
+    {ar:"المكافأة كاملة",en:"The full indemnity"}],a:1},
+{c:"job",q:{ar:"الإجازة المرضية وفق قانون العمل الكويتي تبدأ بـ:",en:"Sick leave under Kuwait Labor Law starts with:"},
+ o:[{ar:"30 يوماً بنصف أجر",en:"30 days at half pay"},
+    {ar:"10 أيام بدون أجر",en:"10 days unpaid"},
+    {ar:"15 يوماً بأجر كامل ثم شرائح متناقصة (10 بثلاثة أرباع، 10 بنصف، 10 بربع، 30 بدون أجر)",en:"15 days at full pay, then decreasing brackets (10 at 3/4, 10 at 1/2, 10 at 1/4, 30 unpaid)"},
+    {ar:"أسبوع واحد فقط سنوياً",en:"One week per year only"}],a:2},
+{c:"job",q:{ar:"الخطوة الأولى الصحيحة في تحليل الاحتياجات التدريبية (TNA):",en:"The correct first step of a Training Needs Analysis (TNA):"},
+ o:[{ar:"اختيار مزود التدريب",en:"Selecting the training provider"},
+    {ar:"تحديد ميزانية التدريب",en:"Setting the training budget"},
+    {ar:"إرسال استبيان رغبات للموظفين",en:"Sending a wish-list survey to employees"},
+    {ar:"مقارنة الكفاءات المطلوبة للوظيفة بالأداء والقدرات الفعلية لتحديد الفجوات",en:"Comparing required job competencies with actual performance to identify gaps"}],a:3},
+{c:"job",q:{ar:"مؤشر تكلفة التعيين (Cost per Hire) يحسب بقسمة:",en:"Cost per Hire is calculated by dividing:"},
+ o:[{ar:"إجمالي تكاليف الاستقطاب الداخلية والخارجية ÷ عدد التعيينات في الفترة",en:"Total internal and external recruiting costs ÷ number of hires in the period"},
+    {ar:"إجمالي الرواتب ÷ عدد الموظفين",en:"Total payroll ÷ headcount"},
+    {ar:"ميزانية HR ÷ عدد الأقسام",en:"HR budget ÷ number of departments"},
+    {ar:"تكلفة التدريب ÷ عدد المتدربين",en:"Training cost ÷ number of trainees"}],a:0},
+{c:"job",q:{ar:"مصفوفة الصناديق التسعة (9-Box Grid) تستخدم لـ:",en:"The 9-Box Grid is used for:"},
+ o:[{ar:"توزيع المكاتب على الموظفين",en:"Allocating offices to employees"},
+    {ar:"تقييم الأداء مقابل الإمكانات لتخطيط التعاقب وتطوير القيادات",en:"Mapping performance against potential for succession planning and leadership development"},
+    {ar:"حساب بدلات السكن",en:"Calculating housing allowances"},
+    {ar:"جدولة الإجازات السنوية",en:"Scheduling annual leave"}],a:1},
+{c:"job",q:{ar:"الحد الأقصى للعمل الإضافي اليومي وفق قانون العمل الكويتي:",en:"The maximum daily overtime under Kuwait Labor Law:"},
+ o:[{ar:"4 ساعات يومياً دون حدود سنوية",en:"4 hours daily with no annual cap"},
+    {ar:"لا يوجد حد قانوني",en:"No legal limit"},
+    {ar:"ساعتان يومياً (وبحد أقصى 180 ساعة سنوياً)",en:"Two hours per day (max 180 hours per year)"},
+    {ar:"6 ساعات أسبوعياً فقط",en:"6 hours weekly only"}],a:2},
+{c:"job",q:{ar:"موظف راتبه 900 د.ك ومنتصف نطاق وظيفته (Midpoint) = 1,000 د.ك. نسبة المقارنة (Compa-Ratio) تعني أنه:",en:"An employee earns KD 900; his grade midpoint is KD 1,000. The compa-ratio tells you he is:"},
+ o:[{ar:"أعلى من منتصف النطاق بـ 10%",en:"10% above midpoint"},
+    {ar:"خارج نطاق الدرجة تماماً",en:"Completely out of the salary band"},
+    {ar:"في منتصف النطاق تماماً",en:"Exactly at midpoint"},
+    {ar:"عند 0.90 من منتصف النطاق — أي أقل منه بـ 10%، ويقيّم وضعه مع الأداء وسنوات الخبرة",en:"At a 0.90 compa-ratio — 10% below midpoint, to be reviewed against performance and tenure"}],a:3}
+],
+proc:[
+{c:"job",q:{ar:"عرضان: الأول أقل سعراً بـ 8% لكن مدة توريده أطول 6 أسابيع عن احتياج الموقع. قرار الترسية السليم:",en:"Two bids: one 8% cheaper but delivering 6 weeks later than the site needs. The sound award decision:"},
+ o:[{ar:"تقييم التكلفة الكلية: أثر التأخير على الجدول (غرامات/توقف) مقابل الوفر، ضمن تقييم موزون موثق",en:"Assess total cost: the delay's schedule impact (penalties/standby) versus the saving, in a documented weighted evaluation"},
+    {ar:"الأقل سعراً دائماً — السعر معيار موضوعي",en:"Always the cheapest — price is the objective criterion"},
+    {ar:"الأسرع توريداً دائماً — الوقت أهم",en:"Always the fastest — time matters most"},
+    {ar:"تقسيم الكمية بينهما مناصفة",en:"Split the quantity equally between them"}],a:0},
+{c:"job",q:{ar:"متى يكون الشراء من مصدر وحيد (Single Source) مقبولاً إجرائياً؟",en:"When is single-source procurement procedurally acceptable?"},
+ o:[{ar:"عندما يكون المورد سريع الاستجابة ومعروفاً للمشتري",en:"When the supplier is responsive and well known to the buyer"},
+    {ar:"بمبرر موثق: احتكار فني، توافق إلزامي مع قطع/نظام قائم، أو طارئ حقيقي — وباعتماد مستوى الصلاحية المحدد",en:"With documented justification: technical monopoly, mandatory compatibility with an existing system, or a true emergency — approved at the defined authority level"},
+    {ar:"عندما تكون القيمة أقل من حد معين فقط",en:"Only when the value is below a set threshold"},
+    {ar:"لا يكون مقبولاً بأي حال",en:"It is never acceptable"}],a:1},
+{c:"job",q:{ar:"أمر شراء حرج لمعدات تصنيع مدتها 4 أشهر لدى مورد خارجي. إدارة المتابعة (Expediting) الفعالة:",en:"A critical PO for equipment with 4 months' manufacturing at a foreign supplier. Effective expediting:"},
+ o:[{ar:"انتظار إخطار الشحن المتفق عليه",en:"Wait for the agreed shipping notice"},
+    {ar:"الاتصال بالمورد قرب موعد التسليم للتأكيد",en:"Call the supplier near the delivery date to confirm"},
+    {ar:"نقاط متابعة مجدولة في العقد (تصميم/تصنيع/فحص FAT/شحن) بتقارير حالة دورية وزيارات عند الحاجة",en:"Contracted milestone checkpoints (design/manufacturing/FAT/shipping) with periodic status reports and visits when needed"},
+    {ar:"تكليف وكيل شحن بالمتابعة الكاملة",en:"Delegate full follow-up to the freight forwarder"}],a:2},
+{c:"job",q:{ar:"وصلت شحنة بمواصفات مخالفة لأمر الشراء وقد سُدد 70% من قيمتها. التصرف السليم:",en:"A shipment arrives non-conforming to the PO with 70% already paid. The sound action:"},
+ o:[{ar:"قبولها بخصم يتفق عليه شفهياً مع المندوب",en:"Accept it with a discount agreed verbally with the rep"},
+    {ar:"استخدامها مؤقتاً لحين وصول البديل",en:"Use it temporarily until a replacement arrives"},
+    {ar:"إعادتها فوراً وخصم قيمتها من أي مستحقات لموردين آخرين",en:"Return it immediately and offset the value against other suppliers' dues"},
+    {ar:"إخطار رسمي بعدم المطابقة خلال المدة التعاقدية، تجميد باقي الدفعات، وطلب الإصلاح/الاستبدال وفق العقد مع توثيق كامل",en:"Formal non-conformance notice within the contractual window, freeze remaining payments, and demand repair/replacement per contract with full documentation"}],a:3},
+{c:"job",q:{ar:"معدل دوران مخزون المواد العامة لديك = 1.2 سنوياً (منخفض جداً). الدلالة والإجراء:",en:"Your general materials inventory turnover = 1.2 per year (very low). The implication and action:"},
+ o:[{ar:"رأس مال محتجز ومواد راكدة — تحليل الأصناف بطيئة الحركة وخطة تصريف/تخفيض حدود الطلب",en:"Tied-up capital and dormant stock — analyze slow movers and set a disposal plan and lower reorder limits"},
+    {ar:"مؤشر صحي يدل على وفرة احتياطية",en:"A healthy sign of comfortable buffer stock"},
+    {ar:"يعالج بزيادة المشتريات لتحريك المخزون",en:"Fixed by buying more to move the stock"},
+    {ar:"لا دلالة له في شركات المقاولات",en:"Meaningless in contracting companies"}],a:0},
+{c:"job",q:{ar:"الاتفاقيات الإطارية (Frame Agreements) مع موردي المواد المتكررة تحقق أساساً:",en:"Frame agreements with recurring-material suppliers primarily achieve:"},
+ o:[{ar:"إلغاء الحاجة لأوامر الشراء",en:"Eliminating the need for purchase orders"},
+    {ar:"تثبيت الأسعار والشروط لمدة محددة مع طلبات سحب سريعة — تقليل زمن التوريد والتسعير المتكرر",en:"Locked prices and terms for a defined period with quick call-off orders — cutting lead time and repetitive pricing"},
+    {ar:"التزاماً بشراء كامل الكمية المقدرة",en:"A commitment to buy the full estimated quantity"},
+    {ar:"إعفاء المورد من تقييم الأداء",en:"Exempting the supplier from performance evaluation"}],a:1},
+{c:"job",q:{ar:"التأهيل المسبق للموردين (Prequalification) يقيّم بشكل صحيح:",en:"Supplier prequalification properly evaluates:"},
+ o:[{ar:"السعر التقديري لأول طلبية",en:"The estimated price of the first order"},
+    {ar:"العلاقات السابقة مع فريق المشتريات",en:"Past relationships with the procurement team"},
+    {ar:"الملاءة المالية والقدرة الفنية والإنتاجية وسجل الأداء والجودة والسلامة والامتثال",en:"Financial standing, technical and production capacity, track record, quality, HSE, and compliance"},
+    {ar:"قرب المورد الجغرافي فقط",en:"Geographic proximity only"}],a:2},
+{c:"job",q:{ar:"قبل جلسة تفاوض مهمة مع مورد، مفهوم BATNA الذي يجب تحديده هو:",en:"Before a key supplier negotiation, the BATNA you must define is:"},
+ o:[{ar:"السعر المستهدف الذي ستعلنه في بداية الجلسة",en:"The target price you will announce at the start"},
+    {ar:"الحد الأقصى الذي يقبله المورد",en:"The maximum the supplier will accept"},
+    {ar:"محضر نقاط الاتفاق المبدئية",en:"The minutes of preliminary agreement points"},
+    {ar:"أفضل بديل متاح لك إذا فشل التفاوض — هو ما يحدد متى تنسحب وبأي قوة تتفاوض",en:"Your best alternative if negotiation fails — it defines your walk-away point and your leverage"}],a:3},
+{c:"job",q:{ar:"مفهوم التكلفة الإجمالية للملكية (TCO) عند شراء معدة يشمل:",en:"Total Cost of Ownership (TCO) when buying equipment includes:"},
+ o:[{ar:"سعر الشراء + التشغيل والوقود + الصيانة وقطع الغيار + قيمة إعادة البيع",en:"Purchase price + operating/fuel + maintenance and spares + resale value"},
+    {ar:"سعر الشراء فقط",en:"The purchase price only"},
+    {ar:"سعر الشراء والشحن فقط",en:"Purchase price and freight only"},
+    {ar:"تكلفة التأمين فقط",en:"Insurance cost only"}],a:0},
+{c:"job",q:{ar:"من حيث التزامات البائع، التدرج الصحيح بين شرطي EXW و DDP:",en:"In terms of seller obligations, the correct contrast between EXW and DDP:"},
+ o:[{ar:"متساويان في الالتزامات",en:"They are equal in obligations"},
+    {ar:"EXW أدنى التزام على البائع وDDP أقصى التزام عليه (حتى التسليم خالص الرسوم)",en:"EXW is the seller's minimum obligation; DDP is his maximum (delivered duty paid)"},
+    {ar:"DDP أدنى التزام على البائع",en:"DDP is the seller's minimum obligation"},
+    {ar:"كلاهما يخص الشحن الجوي فقط",en:"Both apply to air freight only"}],a:1},
+{c:"job",q:{ar:"نظام المظروفين (فني/مالي) في المناقصات هدفه:",en:"The two-envelope (technical/commercial) tender system aims to:"},
+ o:[{ar:"تسريع فتح العروض",en:"Speed up bid opening"},
+    {ar:"تقليل عدد المتقدمين",en:"Reduce the number of bidders"},
+    {ar:"ضمان تقييم العروض فنياً دون تأثر بالسعر قبل فتح العرض المالي",en:"Ensure technical evaluation is not influenced by price before opening the commercial offer"},
+    {ar:"إخفاء أسماء الموردين",en:"Hide supplier identities"}],a:2},
+{c:"job",q:{ar:"الكمية الاقتصادية للطلب (EOQ) هي الكمية التي:",en:"The Economic Order Quantity (EOQ) is the quantity that:"},
+ o:[{ar:"تملأ المخزن بالكامل",en:"Fills the warehouse completely"},
+    {ar:"تحقق أكبر خصم من المورد دائماً",en:"Always gets the biggest supplier discount"},
+    {ar:"تساوي استهلاك سنة كاملة",en:"Equals a full year's consumption"},
+    {ar:"تحقق أدنى مجموع لتكلفتي إصدار الطلبات والاحتفاظ بالمخزون",en:"Minimizes the combined total of ordering and holding costs"}],a:3},
+{c:"job",q:{ar:"شرط التعويضات المقطوعة (Liquidated Damages) في أوامر الشراء يعني:",en:"A liquidated damages clause in purchase orders means:"},
+ o:[{ar:"نسبة خصم محددة مسبقاً عن كل فترة تأخير دون حاجة لإثبات حجم الضرر",en:"A pre-agreed deduction per period of delay without having to prove the actual damage"},
+    {ar:"تعويضاً يقدره القاضي بعد التقاضي فقط",en:"Compensation set only by a court after litigation"},
+    {ar:"إلغاء أمر الشراء تلقائياً",en:"Automatic PO cancellation"},
+    {ar:"غرامة على المشتري إذا تأخر السداد",en:"A penalty on the buyer for late payment"}],a:0},
+{c:"job",q:{ar:"تقييم الموردين السنوي أظهر أن نسبة التسليم في الموعد لمورد أساسي = 60%. التصرف السليم:",en:"Annual vendor rating shows a key supplier's on-time delivery = 60%. The sound action:"},
+ o:[{ar:"إيقاف التعامل فوراً دون بدائل",en:"Stop dealing with him immediately with no alternatives"},
+    {ar:"خطة تصحيحية موثقة معه مع تأهيل مصادر بديلة ومراجعة شروط العقود القائمة",en:"A documented corrective plan with him, qualifying alternative sources, and reviewing current contract terms"},
+    {ar:"تجاهل النتيجة لأن أسعاره جيدة",en:"Ignore the result because his prices are good"},
+    {ar:"زيادة حجم الطلبات لتحفيزه",en:"Increase order volumes to motivate him"}],a:1},
+{c:"job",q:{ar:"مبدأ Back-to-Back في عقود مقاولي الباطن والتوريد يعني:",en:"The back-to-back principle in subcontract/supply agreements means:"},
+ o:[{ar:"الدفع نقداً عند الاستلام",en:"Cash payment on delivery"},
+    {ar:"توقيع العقدين في نفس اليوم",en:"Signing both contracts the same day"},
+    {ar:"تمرير نفس شروط والتزامات العقد الرئيسي (مدد، غرامات، دفع) لتجنب فجوات المسؤولية",en:"Passing the main contract's terms and obligations (durations, penalties, payment) downstream to avoid liability gaps"},
+    {ar:"اختيار موردين من نفس البلد",en:"Choosing suppliers from the same country"}],a:2},
+{c:"job",q:{ar:"متى يكون الاعتماد المستندي (L/C) أفضل من التحويل المصرفي المباشر؟",en:"When is a Letter of Credit preferable to a direct bank transfer?"},
+ o:[{ar:"في كل المشتريات المحلية الصغيرة",en:"For all small local purchases"},
+    {ar:"عندما يطلب المورد ذلك فقط",en:"Only when the supplier requests it"},
+    {ar:"لا يفضل أبداً لارتفاع رسومه",en:"Never — its fees are too high"},
+    {ar:"مع موردين خارجيين أو جدد وبقيم كبيرة، لربط الدفع بمستندات الشحن وتقليل مخاطر الطرفين",en:"With foreign or new suppliers and large values, tying payment to shipping documents and reducing both parties' risk"}],a:3}
+],
+tech:[
+{c:"job",q:{ar:"سجل المخططات (Drawing Register) المنضبط يجب أن يعكس لكل مخطط:",en:"A disciplined drawing register must reflect, for every drawing:"},
+ o:[{ar:"رقم المراجعة الحالي وحالته (مقدم/معتمد/معتمد بملاحظات/ملغى) وتواريخ الدورة كاملة",en:"Its current revision, status (submitted/approved/approved-with-comments/superseded), and full cycle dates"},
+    {ar:"اسم الرسام وعدد ساعات إعداده",en:"The draftsman's name and preparation hours"},
+    {ar:"المخططات المعتمدة فقط دون الملغاة",en:"Approved drawings only, excluding superseded ones"},
+    {ar:"نسخة PDF واحدة لكل مخطط دون بيانات",en:"One PDF per drawing with no metadata"}],a:0},
+{c:"job",q:{ar:"صياغة RFI فعال تتطلب:",en:"Drafting an effective RFI requires:"},
+ o:[{ar:"وصفاً عاماً للمشكلة وترك التفاصيل للاستشاري",en:"A general description, leaving details to the consultant"},
+    {ar:"تحديد التعارض بمرجعية أرقام المخططات والبنود، اقتراح حل، وتاريخ مطلوب للرد مع بيان أثر التأخير",en:"Pinpointing the conflict with drawing/clause references, proposing a solution, and a required response date with the delay impact stated"},
+    {ar:"إرساله لأكبر عدد من الأطراف لضمان الرد",en:"Sending it to as many parties as possible to guarantee an answer"},
+    {ar:"دمج عدة استفسارات غير مترابطة في طلب واحد",en:"Bundling several unrelated queries into one request"}],a:1},
+{c:"job",q:{ar:"طلب الموقع تعديلاً تنفيذياً بسيطاً ظاهرياً لكنه يمس عنصراً إنشائياً. موقف المكتب الفني:",en:"Site requests a seemingly minor execution tweak that touches a structural element. The technical office position:"},
+ o:[{ar:"الموافقة إذا كان التعديل أقل من 10% من العنصر",en:"Approve if the change affects under 10% of the element"},
+    {ar:"الموافقة مع تسجيل التعديل في الـ As-Built لاحقاً",en:"Approve and capture it later in the as-builts"},
+    {ar:"لا تعديل يمس عناصر إنشائية أو اشتراطات سلامة/مواصفات دون اعتماد المصمم/الاستشاري الرسمي",en:"No change touching structural elements or safety/spec requirements without the designer/consultant's formal approval"},
+    {ar:"ترك القرار لمهندس الموقع لأنه الأقرب للواقع",en:"Leave it to the site engineer as he is closest to reality"}],a:2},
+{c:"job",q:{ar:"وصلتك Shop Drawings من مقاول باطن لرفعها للاستشاري. مسؤولية المكتب الفني الصحيحة:",en:"A subcontractor sends shop drawings for submission to the consultant. The technical office's correct responsibility:"},
+ o:[{ar:"تمريرها مباشرة فمسؤولية صحتها على معدّها",en:"Pass them through — accuracy is the preparer's responsibility"},
+    {ar:"رفعها مع ملاحظة تخلي مسؤولية",en:"Submit them with a disclaimer note"},
+    {ar:"إعادة رسمها بالكامل داخلياً دائماً",en:"Always redraw them fully in-house"},
+    {ar:"مراجعتها وتدقيق توافقها مع العقد والتنسيق بين التخصصات قبل الرفع — خَتمُك عليها يعني تبنّيها",en:"Review and verify contract compliance and interdisciplinary coordination before submission — your stamp means you own them"}],a:3},
+{c:"job",q:{ar:"القيمة الأساسية لاكتشاف التعارضات (Clash Detection) بنمذجة BIM قبل التنفيذ:",en:"The core value of BIM clash detection before execution:"},
+ o:[{ar:"حسم التعارضات في بيئة افتراضية بكلفة رسم، بدل اكتشافها في الموقع بكلفة هدم وإعادة عمل وتأخير",en:"Resolving conflicts virtually at drafting cost, instead of discovering them on site at demolition, rework, and delay cost"},
+    {ar:"إخراج عروض ثلاثية الأبعاد للعميل",en:"Producing 3D visuals for the client"},
+    {ar:"الاستغناء عن مراجعة الاستشاري",en:"Eliminating the consultant's review"},
+    {ar:"تقليل عدد المهندسين المطلوبين",en:"Reducing the number of engineers needed"}],a:0},
+{c:"job",q:{ar:"استفسار فني عاجل من الموقع والعمل متوقف، والرد الرسمي للاستشاري سيتأخر. التصرف المتوازن:",en:"An urgent technical query from site with work stopped; the consultant's formal reply will take time. The balanced action:"},
+ o:[{ar:"إيقاف العمل كلياً حتى يصل الرد الرسمي مهما طال",en:"Keep work stopped until the formal reply arrives, however long"},
+    {ar:"رد فني مؤقت موثق ضمن حدود الصلاحيات على غير العناصر الحرجة، مع رفع RFI رسمي بالتوازي وتسجيل القرار",en:"A documented interim technical answer within authority limits for non-critical elements, with a formal RFI raised in parallel and the decision logged"},
+    {ar:"ترك مهندس الموقع يجتهد ويتحمل النتيجة",en:"Let the site engineer improvise and bear the outcome"},
+    {ar:"الاتصال الهاتفي بالاستشاري والاكتفاء بموافقته الشفهية",en:"Phone the consultant and rely on his verbal OK"}],a:1},
+{c:"job",q:{ar:"المواصفات تشترط منتجاً محدداً لم يعد متوفراً في السوق. الإجراء الصحيح:",en:"The specs require a product no longer available in the market. The correct procedure:"},
+ o:[{ar:"شراء الأقرب له شكلاً وتركيبه",en:"Buy the closest-looking alternative and install it"},
+    {ar:"الانتظار حتى يتوفر المنتج الأصلي",en:"Wait until the original product is available again"},
+    {ar:"تقديم بديل مكافئ (Or Equal) بمستندات مطابقة فنية كاملة لاعتماد الاستشاري قبل الشراء",en:"Submit an or-equal alternative with full technical compliance documentation for the consultant's approval before purchase"},
+    {ar:"تعديل المواصفات داخلياً بما يناسب المتوفر",en:"Amend the specs internally to match what is available"}],a:2},
+{c:"job",q:{ar:"الممارسة الصحيحة لإعداد مخططات As-Built في مشروع طويل:",en:"The correct practice for producing as-built drawings on a long project:"},
+ o:[{ar:"إعدادها دفعة واحدة قبل التسليم النهائي من الذاكرة والمراسلات",en:"Produce them in one batch before final handover from memory and correspondence"},
+    {ar:"تكليف مقاولي الباطن بها كاملة دون مراجعة",en:"Delegate them fully to subcontractors without review"},
+    {ar:"اعتبار مخططات IFC الأخيرة هي الـ As-Built تلقائياً",en:"Treat the last IFC set automatically as the as-builts"},
+    {ar:"تحديث Mark-ups من الموقع أولاً بأول مع كل تعديل معتمد، فتكون جاهزة ودقيقة عند التسليم",en:"Maintain site mark-ups continuously with every approved change, so they are ready and accurate at handover"}],a:3},
+{c:"job",q:{ar:"مخططات IFC (Issued For Construction) تعني:",en:"IFC (Issued For Construction) drawings are:"},
+ o:[{ar:"النسخ المعتمدة رسمياً للتنفيذ، وتحل محل نسخ العطاء وأي نسخة أقدم",en:"The officially approved versions for execution, superseding tender and any earlier revisions"},
+    {ar:"مسودات أولية للمناقشة",en:"Preliminary drafts for discussion"},
+    {ar:"مخططات تسويقية للعميل",en:"Marketing drawings for the client"},
+    {ar:"مخططات الكميات فقط",en:"Quantity drawings only"}],a:0},
+{c:"job",q:{ar:"الهدف الأساسي من نظام ضبط الوثائق (Document Control) وترقيم المراجعات (Rev.):",en:"The core purpose of document control and revision numbering (Rev.):"},
+ o:[{ar:"تجميل أرشيف المشروع",en:"Making the project archive look organized"},
+    {ar:"ضمان عمل الجميع بأحدث نسخة معتمدة وسحب النسخ الملغاة من التداول",en:"Ensuring everyone works to the latest approved revision and withdrawing superseded copies from circulation"},
+    {ar:"تقليل عدد المخططات المطبوعة",en:"Reducing the number of printed drawings"},
+    {ar:"حصر عدد المراسلات",en:"Counting correspondence"}],a:1},
+{c:"job",q:{ar:"سجل الاعتمادات (Submittal Log) الفعال يتيح للمكتب الفني:",en:"An effective submittal log enables the technical office to:"},
+ o:[{ar:"حساب رواتب المهندسين",en:"Calculate engineers' salaries"},
+    {ar:"طباعة المخططات أسرع",en:"Print drawings faster"},
+    {ar:"تتبع حالة كل تقديم (مقدم/معاد/معتمد بملاحظات) وربط تأخر الاعتمادات بأثرها على الجدول والتوريد",en:"Track each submittal's status (submitted/returned/approved with comments) and link approval delays to schedule and procurement impact"},
+    {ar:"إلغاء دور الاستشاري",en:"Bypass the consultant's role"}],a:2},
+{c:"job",q:{ar:"رد الاستشاري على مخطط بـ (Code B - معتمد مع ملاحظات). التصرف الصحيح:",en:"The consultant returns a drawing as (Code B — approved with comments). The correct action:"},
+ o:[{ar:"التوقف الكامل حتى اعتماد نهائي بلا ملاحظات",en:"Stop completely until a clean final approval"},
+    {ar:"التنفيذ وتجاهل الملاحظات لأنها غير ملزمة",en:"Proceed and ignore the comments — they aren't binding"},
+    {ar:"إعادة التقديم دون أي تعديل",en:"Resubmit without any change"},
+    {ar:"التنفيذ مع الالتزام الكامل بالملاحظات وإعادة التقديم المحدث للتوثيق",en:"Proceed while fully incorporating the comments and resubmit the updated drawing for record"}],a:3},
+{c:"job",q:{ar:"تعارض بين اشتراطات المواصفات الفنية وتفاصيل المخططات التعاقدية لنفس البند. كيف يُحسم؟",en:"The technical specifications and the contract drawings conflict on the same item. How is it resolved?"},
+ o:[{ar:"بالرجوع لترتيب أولوية الوثائق المنصوص عليه في العقد، مع رفع RFI لتثبيت التفسير رسمياً",en:"By the order of precedence of documents stated in the contract, raising an RFI to formally confirm the interpretation"},
+    {ar:"المخططات تسود دائماً لأنها أحدث إصداراً",en:"Drawings always prevail as the later issue"},
+    {ar:"المواصفات تسود دائماً لأنها أكثر تفصيلاً",en:"Specifications always prevail as the more detailed document"},
+    {ar:"يُنفذ الأعلى جودة وتكلفة احتياطاً",en:"Execute the higher-quality, higher-cost option to be safe"}],a:0},
+{c:"job",q:{ar:"مخطط تنسيق الخدمات المجمع (CSD - Combined Services Drawing) يعد أساساً لـ:",en:"A Combined Services Drawing (CSD) is prepared mainly to:"},
+ o:[{ar:"تسعير أعمال الكهرباء",en:"Price the electrical works"},
+    {ar:"كشف وحل تعارضات مسارات MEP مع العناصر الإنشائية والمعمارية قبل التنفيذ",en:"Detect and resolve clashes between MEP routes and structural/architectural elements before execution"},
+    {ar:"تسليم المالك في نهاية المشروع فقط",en:"Hand over to the owner at project end only"},
+    {ar:"استبدال مخططات كل تخصص",en:"Replace each discipline's drawings"}],a:1},
+{c:"job",q:{ar:"مقترح الهندسة القيمية (Value Engineering) السليم هو الذي:",en:"A sound Value Engineering proposal is one that:"},
+ o:[{ar:"يخفض التكلفة بأي طريقة حتى لو قلت الجودة",en:"Cuts cost by any means even if quality drops"},
+    {ar:"يرفع سعر العقد لصالح المقاول",en:"Raises the contract price for the contractor"},
+    {ar:"يحقق نفس الوظيفة والأداء المطلوبين بتكلفة أو مدة أقل، ويُعتمد رسمياً من المالك/الاستشاري قبل التطبيق",en:"Achieves the same required function and performance at lower cost or time, formally approved by owner/consultant before implementation"},
+    {ar:"يطبق مباشرة دون اعتماد لأنه توفير",en:"Is applied directly without approval since it saves money"}],a:2},
+{c:"job",q:{ar:"إدارة نقاط التداخل (Interface Management) بين مقاولي الباطن تتم عملياً عبر:",en:"Interface management between subcontractors is practically handled through:"},
+ o:[{ar:"ترك التنسيق لاجتهاد كل مقاول",en:"Leaving coordination to each subcontractor's judgment"},
+    {ar:"تدخل المالك المباشر يومياً",en:"The owner's direct daily intervention"},
+    {ar:"تجميد الأعمال المتداخلة كلها",en:"Freezing all overlapping works"},
+    {ar:"مصفوفة مسؤوليات وحدود نطاق واضحة لكل طرف مع اجتماعات تنسيق دورية موثقة",en:"A clear responsibility/scope-boundary matrix for each party with documented periodic coordination meetings"}],a:3}
+],
+mnt:[
+{c:"job",q:{ar:"مكونات مؤشر الفاعلية الكلية للمعدات (OEE):",en:"The components of Overall Equipment Effectiveness (OEE):"},
+ o:[{ar:"الإتاحية × معدل الأداء × معدل الجودة",en:"Availability × Performance rate × Quality rate"},
+    {ar:"التكلفة × الوقت × العمالة",en:"Cost × Time × Manpower"},
+    {ar:"عدد الأعطال ÷ ساعات التشغيل",en:"Failures ÷ operating hours"},
+    {ar:"الصيانة المخططة ÷ الطارئة",en:"Planned ÷ reactive maintenance"}],a:0},
+{c:"job",q:{ar:"تحليل FMEA يستخدم في الصيانة لـ:",en:"FMEA analysis is used in maintenance to:"},
+ o:[{ar:"حساب تكلفة قطع الغيار السنوية",en:"Calculate annual spare parts cost"},
+    {ar:"حصر أنماط الفشل المحتملة لكل مكوّن وتقييم خطورتها واحتمالها وقابلية اكتشافها لترتيب أولويات الوقاية",en:"Identify each component's potential failure modes and rank severity, likelihood, and detectability to prioritize prevention"},
+    {ar:"توزيع الفنيين على الورديات",en:"Allocate technicians to shifts"},
+    {ar:"اختبار المعدات الجديدة قبل الاستلام",en:"Test new equipment before acceptance"}],a:1},
+{c:"job",q:{ar:"مهمة وقائية دورية لم تسجل أي ملاحظة أو اكتشاف لثلاث سنوات. وفق منهجية RCM:",en:"A periodic PM task has found nothing for three years. Per RCM methodology:"},
+ o:[{ar:"إلغاؤها فوراً فهي هدر واضح",en:"Cancel it immediately as obvious waste"},
+    {ar:"إبقاؤها كما هي — السلامة أولاً دائماً",en:"Keep it untouched — safety first, always"},
+    {ar:"مراجعة فترتها وأسلوبها مقابل نمط الفشل المستهدف: قد تكون مفرطة أو غير مناسبة، ويعدل البرنامج بقرار موثق",en:"Review its interval and method against the targeted failure mode: it may be excessive or mismatched — adjust the program with a documented decision"},
+    {ar:"تحويلها لفحص سنوي افتراضياً",en:"Default it to an annual check"}],a:2},
+{c:"job",q:{ar:"نسبة كبيرة من أعطال المعدات الدوارة (مضخات/محركات) ترجع جذرياً إلى:",en:"A large share of rotating equipment failures (pumps/motors) is root-caused by:"},
+ o:[{ar:"عمر المعدات مهما كانت العناية",en:"Equipment age, regardless of care"},
+    {ar:"جودة التصنيع الأصلية فقط",en:"Original manufacturing quality only"},
+    {ar:"أخطاء المشغلين حصراً",en:"Operator errors exclusively"},
+    {ar:"قصور التزييت: نوع أو كمية أو فترة أو تلوث — لذا برنامج التزييت المنضبط من أعلى الإجراءات عائداً",en:"Lubrication deficiencies: wrong type, quantity, interval, or contamination — a disciplined lubrication program is among the highest-return practices"}],a:3},
+{c:"job",q:{ar:"أوامر العمل تُغلق في النظام (CMMS) بعبارات مثل «تم الإصلاح» دون تفاصيل. المعالجة الإدارية الصحيحة:",en:"Work orders are closed in the CMMS with phrases like done with no detail. The correct managerial fix:"},
+ o:[{ar:"حقول إلزامية مقننة (نمط العطل/السبب/الإجراء/القطع) مع تدريب الفنيين وربط جودة الإدخال بتقييمهم",en:"Mandatory coded fields (failure mode/cause/action/parts) plus technician training, tying data quality to their evaluation"},
+    {ar:"قبول الوضع — المهم أن العطل أُصلح",en:"Accept it — what matters is the fault was fixed"},
+    {ar:"تكليف إداري بإعادة كتابة الأوامر لاحقاً",en:"Assign a clerk to rewrite orders afterwards"},
+    {ar:"إلغاء نظام CMMS لعدم جدواه",en:"Drop the CMMS as not useful"}],a:0},
+{c:"job",q:{ar:"معدة إنتاجية وحيدة بلا بديل (No Standby) وتوقفها يوقف خط العمل. الإدارة الاستراتيجية السليمة:",en:"A single production-critical machine with no standby; its stoppage halts the line. The sound strategic management:"},
+ o:[{ar:"مضاعفة الصيانة الوقائية فقط وكفى",en:"Just double the preventive maintenance and stop there"},
+    {ar:"دراسة جدوى التكرار (Redundancy) أو اتفاقية استجابة سريعة مع المورد، مع رفع حرجيتها ومخزون قطعها الاستراتيجي",en:"Evaluate redundancy or a rapid-response agreement with the supplier, while raising its criticality rating and strategic spares"},
+    {ar:"الاعتماد على مهارة الفنيين وقت الأزمة",en:"Rely on technician skill when the crisis hits"},
+    {ar:"تشغيلها بحمل منخفض دائماً لإطالة عمرها",en:"Run it permanently at low load to extend life"}],a:1},
+{c:"job",q:{ar:"التصوير الحراري (Thermography) في الصيانة التنبؤية يكشف أساساً:",en:"Thermography in predictive maintenance primarily detects:"},
+ o:[{ar:"تآكل الأساسات الخرسانية",en:"Concrete foundation deterioration"},
+    {ar:"جودة الطلاء الخارجي للمعدات",en:"Equipment paint quality"},
+    {ar:"نقاط السخونة غير الطبيعية في اللوحات والتوصيلات الكهربائية والمحامل قبل تطورها لفشل أو حريق",en:"Abnormal hot spots in panels, electrical connections, and bearings before they escalate into failure or fire"},
+    {ar:"تسريبات المياه تحت الأرض فقط",en:"Underground water leaks only"}],a:2},
+{c:"job",q:{ar:"ميزانية الصيانة تجاوزت المخطط 30%. أول تحليل منهجي صحيح:",en:"Maintenance budget overran by 30%. The first methodical analysis:"},
+ o:[{ar:"خفض الصيانة الوقائية فوراً لأنها قابلة للتأجيل",en:"Cut preventive maintenance first — it is deferrable"},
+    {ar:"تجميد شراء قطع الغيار حتى نهاية السنة",en:"Freeze spare purchases until year-end"},
+    {ar:"مطالبة الفنيين بتقليل أوامر العمل",en:"Ask technicians to raise fewer work orders"},
+    {ar:"تفكيك الإنفاق: طارئ مقابل مخطط، وأكثر المعدات استهلاكاً (Bad Actors) — فالحل يبدأ من مصدر النزيف الحقيقي",en:"Break down the spend: reactive vs planned, and the worst-consuming assets (bad actors) — the fix starts at the true source of bleeding"}],a:3},
+{c:"job",q:{ar:"مؤشر MTBF (متوسط الوقت بين الأعطال) يقيس:",en:"MTBF (Mean Time Between Failures) measures:"},
+ o:[{ar:"موثوقية المعدة — وكلما ارتفع كان أفضل",en:"Equipment reliability — the higher the better"},
+    {ar:"سرعة الفني في الإصلاح",en:"How fast the technician repairs"},
+    {ar:"تكلفة قطع الغيار السنوية",en:"Annual spare parts cost"},
+    {ar:"عمر المعدة الافتراضي",en:"The equipment's design life"}],a:0},
+{c:"job",q:{ar:"تحديد أولوية المعدات في خطة الصيانة الوقائية يتم بمصفوفة الحرجية (Criticality) المبنية على:",en:"Equipment priority in the PM plan is set by a criticality matrix based on:"},
+ o:[{ar:"عمر المعدة فقط",en:"Equipment age only"},
+    {ar:"احتمالية العطل × جسامة أثره على السلامة والإنتاج والتكلفة",en:"Probability of failure × severity of its impact on safety, production, and cost"},
+    {ar:"سعر شراء المعدة فقط",en:"Purchase price only"},
+    {ar:"قرب المعدة من الورشة",en:"Distance from the workshop"}],a:1},
+{c:"job",q:{ar:"مثال على الصيانة التنبؤية (Predictive Maintenance):",en:"An example of predictive maintenance:"},
+ o:[{ar:"تغيير الزيت كل 3 أشهر بغض النظر عن الحالة",en:"Changing oil every 3 months regardless of condition"},
+    {ar:"إصلاح المضخة بعد توقفها",en:"Repairing the pump after it stops"},
+    {ar:"مراقبة الاهتزاز والحرارة وتحليل الزيت لاكتشاف بوادر العطل قبل حدوثه",en:"Monitoring vibration, temperature, and oil analysis to detect failure onset before it happens"},
+    {ar:"غسيل المعدات أسبوعياً",en:"Washing equipment weekly"}],a:2},
+{c:"job",q:{ar:"أداتا (الأسباب الخمسة - 5 Whys) و(عظمة السمكة - Fishbone) تستخدمان لـ:",en:"The 5-Whys and Fishbone (Ishikawa) tools are used for:"},
+ o:[{ar:"جدولة الورديات",en:"Shift scheduling"},
+    {ar:"حساب تكلفة الصيانة",en:"Calculating maintenance cost"},
+    {ar:"ترتيب المخزن",en:"Organizing the store"},
+    {ar:"تحليل السبب الجذري للأعطال المتكررة بشكل منهجي",en:"Systematic root-cause analysis of recurring failures"}],a:3},
+{c:"job",q:{ar:"قطعة غيار حرجة بطيئة الحركة (توقفها يوقف الإنتاج لكن استهلاكها نادر). سياسة المخزون السليمة:",en:"A critical slow-moving spare (its stockout stops production but usage is rare). The sound stock policy:"},
+ o:[{ar:"الاحتفاظ بحد أدنى مدروس منها رغم بطء حركتها، مع تأمين مصدر توريد سريع موثق",en:"Hold a studied minimum level despite slow movement, with a documented fast-supply source"},
+    {ar:"عدم تخزينها نهائياً لتقليل قيمة المخزون",en:"Never stock it to reduce inventory value"},
+    {ar:"شراء كمية سنة كاملة",en:"Buy a full year's quantity"},
+    {ar:"انتظار العطل ثم الشراء",en:"Wait for the failure then buy"}],a:0},
+{c:"job",q:{ar:"مؤشر الأعمال المتراكمة (Maintenance Backlog) يقاس بشكل صحيح بـ:",en:"Maintenance backlog is properly measured in:"},
+ o:[{ar:"عدد أوامر العمل فقط",en:"Number of work orders only"},
+    {ar:"إجمالي ساعات العمل المقدرة للأعمال المعلقة مقارنة بطاقة الفريق الأسبوعية",en:"Total estimated man-hours of pending works compared to the crew's weekly capacity"},
+    {ar:"عدد الفنيين الغائبين",en:"Number of absent technicians"},
+    {ar:"قيمة قطع الغيار في المخزن",en:"Value of spares in the store"}],a:1},
+{c:"job",q:{ar:"ارتفاع نسبة الصيانة المخططة مقابل الطارئة (Planned Maintenance %) يدل على:",en:"A high planned-vs-reactive maintenance ratio indicates:"},
+ o:[{ar:"إهمال الفريق للبلاغات",en:"The team neglecting breakdown calls"},
+    {ar:"زيادة غير مبررة في التكاليف",en:"Unjustified cost increase"},
+    {ar:"نضج نظام الصيانة وتحكم أفضل في الأعطال والتكلفة والتوقفات",en:"A mature maintenance system with better control of failures, cost, and downtime"},
+    {ar:"قلة عدد المعدات",en:"Fewer equipment items"}],a:2},
+{c:"job",q:{ar:"أهم عامل في نجاح خطة توقف رئيسي للصيانة (Shutdown):",en:"The most important factor in a successful maintenance shutdown:"},
+ o:[{ar:"زيادة عدد العمال يوم التوقف فقط",en:"Just adding workers on the shutdown day"},
+    {ar:"تنفيذ الأعمال دون جدول لتوفير الوقت",en:"Working without a schedule to save time"},
+    {ar:"تأجيل طلب القطع لما بعد بدء التوقف",en:"Ordering parts after the shutdown starts"},
+    {ar:"الحصر المسبق الكامل للأعمال والقطع والتصاريح والموارد بجدول ساعة-بساعة قبل التوقف",en:"Full advance scoping of works, parts, permits, and resources with an hour-by-hour schedule before the shutdown"}],a:3}
+],
+hse:[
+{c:"job",q:{ar:"عمليتان متزامنتان في نفس المنطقة: حفر عميق ورفع حمولة فوقه (SIMOPS). الإدارة الصحيحة:",en:"Two simultaneous operations in one area: deep excavation and lifting above it (SIMOPS). Correct management:"},
+ o:[{ar:"مراجعة مشتركة للتصاريح وفصل العمليتين زمنياً أو مكانياً بضوابط موثقة وتنسيق مسؤول واحد للمنطقة",en:"A joint permit review separating the operations in time or space with documented controls and one area authority coordinating"},
+    {ar:"السماح بالعمليتين ما دام لكل منهما تصريح مستقل",en:"Allow both since each has its own permit"},
+    {ar:"تقديم الأسبق حجزاً للمنطقة",en:"Priority to whoever booked the area first"},
+    {ar:"مضاعفة معدات الوقاية الشخصية للفريقين",en:"Double the PPE for both crews"}],a:0},
+{c:"job",q:{ar:"برنامج السلامة السلوكية (BBS) يقوم جوهرياً على:",en:"A behavior-based safety (BBS) program is essentially built on:"},
+ o:[{ar:"تشديد العقوبات على المخالفين",en:"Tougher penalties for violators"},
+    {ar:"ملاحظات ميدانية منظمة للسلوكيات مع تغذية راجعة فورية وتعزيز إيجابي ومعالجة أسباب السلوك غير الآمن",en:"Structured field observations of behaviors with immediate feedback, positive reinforcement, and addressing the causes of unsafe acts"},
+    {ar:"زيادة عدد كاميرات المراقبة في الموقع",en:"More surveillance cameras on site"},
+    {ar:"اختبارات نظرية دورية للعمال",en:"Periodic written tests for workers"}],a:1},
+{c:"job",q:{ar:"رفعة حرجة (قرب خطوط كهرباء/فوق منشآت قائمة) تتطلب قبل التنفيذ:",en:"A critical lift (near power lines/over live facilities) requires before execution:"},
+ o:[{ar:"خبرة مشغل الرافعة وحكمه الميداني",en:"The crane operator's experience and field judgment"},
+    {ar:"زيادة عامل الأمان برافعة أكبر فقط",en:"Just a bigger crane for a higher safety factor"},
+    {ar:"خطة رفع معتمدة بحسابات الأحمال، شهادات سارية للرافعة والمشغل والرجّال، وعزل منطقة الرفع بالكامل",en:"An approved lift plan with load calculations, valid certificates for crane, operator, and rigger, and full exclusion of the lift zone"},
+    {ar:"تصريح شفهي من مهندس الموقع",en:"A verbal go-ahead from the site engineer"}],a:2},
+{c:"job",q:{ar:"عامل أصيب وعولج بإسعافات أولية وعاد لعمله، وآخر حُوّل للمستشفى وغاب 3 أيام. التصنيف الصحيح:",en:"One worker got first aid and resumed work; another was hospitalized and off for 3 days. The correct classification:"},
+ o:[{ar:"كلاهما حادث مضيع للوقت LTI",en:"Both are lost-time injuries (LTI)"},
+    {ar:"كلاهما إسعافات أولية ما دام لا عجز دائماً",en:"Both are first-aid cases since there is no permanent disability"},
+    {ar:"الأول يهمل تسجيله لبساطته",en:"The first need not be recorded as it is minor"},
+    {ar:"الأول FAC (إسعاف أولي) والثاني LTI — والتصنيف الدقيق شرط لصحة مؤشرات الأداء وقرارات الوقاية",en:"The first is a FAC, the second an LTI — accurate classification underpins valid KPIs and prevention decisions"}],a:3},
+{c:"job",q:{ar:"التقييم السليم لتمرين إخلاء طوارئ لا يكتفي بإتمامه، بل يقيس:",en:"Proper evaluation of an emergency drill goes beyond completing it, measuring:"},
+ o:[{ar:"زمن الاستجابة والتجمع، اكتمال العدّ، أداء المنسقين، والثغرات — في تقرير بإجراءات تصحيحية تغلق",en:"Response and muster times, headcount completeness, wardens' performance, and gaps — in a report with corrective actions tracked to closure"},
+    {ar:"عدد المشاركين مقارنة بالتمرين السابق",en:"Participant numbers versus the last drill"},
+    {ar:"رضا الموظفين عن التمرين",en:"Employee satisfaction with the drill"},
+    {ar:"سرعة عودة الجميع للعمل بعده",en:"How fast everyone got back to work afterwards"}],a:0},
+{c:"job",q:{ar:"نظام أوشحة السقالات (Scaffold Tagging) يعني عملياً:",en:"The scaffold tagging system means, in practice:"},
+ o:[{ar:"الوشاح ديكور تنظيمي لمظهر الموقع",en:"Tags are organizational decoration for site image"},
+    {ar:"لا تُستخدم سقالة إلا بوشاح ساري المفعول بتاريخ وتوقيع مفتش مؤهل، ويُسحب الوشاح فور أي تعديل عليها حتى إعادة الفحص",en:"No scaffold is used without a valid tag dated and signed by a competent inspector, and the tag is pulled the moment the scaffold is altered until re-inspection"},
+    {ar:"الوشاح الأحمر يعني الاستخدام بحذر",en:"A red tag means use with caution"},
+    {ar:"الوشاح مسؤولية مقاول السقالات وحده",en:"Tags are solely the scaffolding contractor's concern"}],a:1},
+{c:"job",q:{ar:"عامل خبرته 20 سنة يرفض ربط حزام الأمان «لأنه لم يسقط يوماً». التعامل الاحترافي:",en:"A 20-year veteran refuses to clip his harness because he has never fallen. The professional handling:"},
+ o:[{ar:"احترام خبرته والاكتفاء بمراقبته عن بعد",en:"Respect his experience and just watch from a distance"},
+    {ar:"توقيع أقصى عقوبة فوراً ليكون عبرة",en:"Hit him with the maximum penalty as an example"},
+    {ar:"إيقاف عمله فوراً حتى الالتزام، مع جلسة توعية: الخبرة لا تلغي الاشتراط — وأغلب الإصابات الجسيمة لعمال «لم يسقطوا من قبل»",en:"Stop his work immediately until he complies, with an awareness session: experience does not waive the requirement — most serious falls happen to workers who never fell before"},
+    {ar:"نقله لعمل أرضي بلا نقاش",en:"Move him to ground work without discussion"}],a:2},
+{c:"job",q:{ar:"وقعت إصابة عمل جسيمة في الموقع. الالتزامات النظامية في الكويت تشمل:",en:"A serious occupational injury occurs on site. Regulatory obligations in Kuwait include:"},
+ o:[{ar:"معالجة المصاب داخلياً وتجنب الإبلاغ حفاظاً على السجل",en:"Treat the injured internally and avoid reporting to protect the record"},
+    {ar:"الإبلاغ فقط إذا طلب المصاب ذلك",en:"Report only if the injured worker requests it"},
+    {ar:"انتظار نتيجة التحقيق الداخلي أولاً مهما طال",en:"Wait for the internal investigation outcome first, however long"},
+    {ar:"إسعاف المصاب فوراً، وإبلاغ الجهات المختصة (القوى العاملة/التأمينات) خلال المدد النظامية، وتحقيق موثق بإجراءات تصحيحية",en:"Immediate medical response, notifying the competent authorities (Manpower/Social Insurance) within statutory deadlines, and a documented investigation with corrective actions"}],a:3},
+{c:"job",q:{ar:"في تقييم المخاطر: الخطر المتبقي (Residual Risk) بعد تطبيق الضوابط يجب أن يكون:",en:"In risk assessment, residual risk after applying controls must be:"},
+ o:[{ar:"عند مستوى مقبول وفق مبدأ (ALARP - أقل ما يمكن عملياً)، وإلا تضاف ضوابط إضافية",en:"At an acceptable level per ALARP (as low as reasonably practicable), otherwise add further controls"},
+    {ar:"صفراً تماماً قبل أي عمل",en:"Exactly zero before any work"},
+    {ar:"غير مهم ما دامت الضوابط موجودة",en:"Irrelevant as long as controls exist"},
+    {ar:"مسؤولية العامل وحده",en:"The worker's responsibility alone"}],a:0},
+{c:"job",q:{ar:"معدل تكرار الإصابات المضيعة للوقت LTIFR يحسب بـ:",en:"LTIFR (Lost Time Injury Frequency Rate) is calculated as:"},
+ o:[{ar:"عدد الإصابات ÷ عدد العمال",en:"Injuries ÷ number of workers"},
+    {ar:"(عدد الإصابات المضيعة للوقت × 1,000,000) ÷ إجمالي ساعات العمل",en:"(Lost time injuries × 1,000,000) ÷ total man-hours worked"},
+    {ar:"أيام الغياب × عدد الحوادث",en:"Absence days × number of incidents"},
+    {ar:"عدد الحوادث في السنة ÷ 12",en:"Incidents per year ÷ 12"}],a:1},
+{c:"job",q:{ar:"تصريح الأعمال الساخنة (Hot Work Permit) للحام والقطع يشترط أساساً:",en:"A hot work permit for welding/cutting fundamentally requires:"},
+ o:[{ar:"توفير مياه شرب للعامل",en:"Drinking water for the worker"},
+    {ar:"موافقة قسم المشتريات",en:"Procurement department approval"},
+    {ar:"إزالة/عزل المواد القابلة للاشتعال وفحص المنطقة وتعيين مراقب حريق بمعدات إطفاء ومدة صلاحية محددة",en:"Removing/isolating combustibles, checking the area, assigning a fire watch with extinguishers, and a defined validity period"},
+    {ar:"العمل ليلاً فقط",en:"Working at night only"}],a:2},
+{c:"job",q:{ar:"قبل دخول مكان مغلق (Confined Space) مثل خزان أو منهول:",en:"Before entering a confined space (tank, manhole):"},
+ o:[{ar:"يكفي ربط حبل بالعامل",en:"Tying a rope to the worker is enough"},
+    {ar:"الدخول سريعاً لتقليل التعرض",en:"Enter quickly to minimize exposure"},
+    {ar:"إرسال أصغر عامل حجماً",en:"Send the smallest worker"},
+    {ar:"عزل وقياس الغازات والتهوية وتصريح دخول ومراقب خارجي مدرب وخطة إنقاذ",en:"Isolation, gas testing, ventilation, an entry permit, a trained standby attendant, and a rescue plan"}],a:3},
+{c:"job",q:{ar:"الفرق بين تحليل سلامة المهمة (JSA) وتقييم المخاطر الشامل (HIRA):",en:"The difference between a JSA and a HIRA:"},
+ o:[{ar:"JSA يحلل خطوات مهمة محددة وضوابط كل خطوة، وHIRA أشمل على مستوى الأنشطة والموقع",en:"A JSA breaks down a specific task's steps and per-step controls; a HIRA is broader at activity/site level"},
+    {ar:"لا فرق بينهما إطلاقاً",en:"There is no difference at all"},
+    {ar:"JSA للمكاتب وHIRA للمواقع",en:"JSA is for offices, HIRA for sites"},
+    {ar:"HIRA يلغي الحاجة للتصاريح",en:"A HIRA removes the need for permits"}],a:0},
+{c:"job",q:{ar:"مغزى هرم الحوادث (Heinrich/Bird Pyramid) عملياً:",en:"The practical lesson of the accident pyramid (Heinrich/Bird):"},
+ o:[{ar:"الحوادث الجسيمة قدر لا يمكن منعه",en:"Serious accidents are unavoidable fate"},
+    {ar:"التعامل الجاد مع الحوادث الوشيكة والسلوكيات غير الآمنة الكثيرة في القاعدة يمنع الإصابات الجسيمة في القمة",en:"Seriously addressing the many near misses and unsafe acts at the base prevents the serious injuries at the top"},
+    {ar:"تسجيل الحوادث الكبيرة فقط يكفي",en:"Recording only major accidents is enough"},
+    {ar:"العقوبات هي الحل الوحيد",en:"Punishment is the only solution"}],a:1},
+{c:"job",q:{ar:"اندلع حريق محدود في منطقة تخزين بالموقع. التسلسل الصحيح:",en:"A small fire breaks out in a site storage area. The correct sequence:"},
+ o:[{ar:"مكافحته بصمت دون إزعاج أحد",en:"Fight it quietly without disturbing anyone"},
+    {ar:"تصويره وإرساله للإدارة أولاً",en:"Film it and send it to management first"},
+    {ar:"إطلاق الإنذار وإبلاغ فريق الطوارئ وإخلاء غير المعنيين، ثم مكافحته بالطفايات إن كان آمناً ومدرباً عليه",en:"Raise the alarm, notify the emergency team, evacuate non-essential personnel, then fight it with extinguishers only if safe and trained"},
+    {ar:"انتظار الإطفاء الحكومي دون أي إجراء",en:"Wait for the fire department with no action"}],a:2},
+{c:"job",q:{ar:"وفق القرارات المعمول بها في الكويت بشأن العمل صيفاً:",en:"Per Kuwait's summer working regulations:"},
+ o:[{ar:"لا توجد أي قيود على العمل صيفاً",en:"There are no summer work restrictions"},
+    {ar:"الحظر يشمل الأعمال المكتبية أيضاً",en:"The ban covers office work too"},
+    {ar:"الحظر شهر أغسطس فقط",en:"The ban is in August only"},
+    {ar:"يُحظر العمل في الأماكن المكشوفة وقت الظهيرة (11ص - 4م) خلال يونيو حتى أغسطس مع توفير الماء والظل ومراقبة الإجهاد الحراري",en:"Outdoor work is banned during midday (11am - 4pm) from June through August, with water, shade, and heat-stress monitoring required"}],a:3}
+],
+sup:[
+{c:"job",q:{ar:"أهمية معالجة الخرسانة بعد الصب (Curing) والتقصير فيها:",en:"The importance of concrete curing and the consequence of neglecting it:"},
+ o:[{ar:"المعالجة شرط لاكتمال التفاعل واكتساب المقاومة — إهمالها يسبب شروخاً سطحية ونقص مقاومة لا يعالج لاحقاً",en:"Curing is essential for hydration and strength gain — neglect causes surface cracking and a strength loss that cannot be fixed later"},
+    {ar:"غرضها تحسين مظهر السطح النهائي أساساً",en:"Its purpose is mainly a better surface finish"},
+    {ar:"تلزم في الصيف فقط",en:"Needed in summer only"},
+    {ar:"يعوض إهمالها بزيادة تسليح العنصر",en:"Neglect can be offset by adding reinforcement"}],a:0},
+{c:"job",q:{ar:"السماح بفك الشدات (Formwork Removal) للعناصر الإنشائية يكون بناء على:",en:"Permission to strike formwork for structural elements is based on:"},
+ o:[{ar:"مرور أسبوع كقاعدة عامة لكل العناصر",en:"One week as a universal rule for all elements"},
+    {ar:"مقاومة مثبتة بنتائج اختبارات أو جداول معتمدة حسب العنصر والظروف، وبموافقة المهندس المسؤول",en:"Strength verified by test results or approved tables per element and conditions, with the responsible engineer's approval"},
+    {ar:"حاجة الموقع للشدات في منطقة أخرى",en:"The site needing the formwork elsewhere"},
+    {ar:"تصلب السطح عند الطرق عليه",en:"The surface sounding hard when tapped"}],a:1},
+{c:"job",q:{ar:"حديد التسليح المطلوب بالمخطط غير متوفر بقطره المحدد ويقترح الموقع استبداله بقطر آخر. الموقف الصحيح:",en:"The specified rebar diameter is unavailable and site proposes substituting another. The correct stance:"},
+ o:[{ar:"القبول إذا كان القطر البديل أكبر — الزيادة أماناً",en:"Accept if the substitute is larger — more steel is safer"},
+    {ar:"القبول بنفس عدد الأسياخ أياً كان القطر",en:"Accept with the same bar count regardless of diameter"},
+    {ar:"لا استبدال إلا بمعادلة مساحات حديد معتمدة من المصمم تشمل التحقق من التباعد والترتيب والتماسك",en:"No substitution except with a designer-approved area equivalence covering spacing, arrangement, and bond checks"},
+    {ar:"الرفض المطلق مهما كانت الظروف",en:"Absolute refusal under any circumstances"}],a:2},
+{c:"job",q:{ar:"أجهزة المساحة (Total Station/Level) قبل الاعتماد على أرصادها تتطلب:",en:"Survey instruments (total station/level) require, before relying on their readings:"},
+ o:[{ar:"فحصها عند شراءها فقط",en:"Checking them only when purchased"},
+    {ar:"معايرتها عند ملاحظة خطأ واضح فقط",en:"Calibrating only when an obvious error appears"},
+    {ar:"الاكتفاء بخبرة المساح في اكتشاف الانحراف",en:"Relying on the surveyor's skill to sense drift"},
+    {ar:"شهادات معايرة دورية سارية وفحوصات تحقق ميدانية موثقة قبل الأرصاد المهمة",en:"Valid periodic calibration certificates plus documented field verification checks before critical observations"}],a:3},
+{c:"job",q:{ar:"أخذ عينات الخرسانة (المكعبات) في الصبات الكبيرة يتم بشكل صحيح:",en:"Concrete sampling (cubes) on large pours is correctly done:"},
+ o:[{ar:"بمعدل عينات لكل كمية محددة وفق المواصفات، من عربات مختلفة، مع توثيق موقع كل عينة في العنصر المصبوب",en:"At the specified sampling rate per quantity, from different trucks, documenting each sample's location within the poured element"},
+    {ar:"عينة من أول عربة تكفي للحكم على الصبة",en:"One sample from the first truck judges the whole pour"},
+    {ar:"عينات من العربات التي يُشك في جودتها فقط",en:"Samples only from trucks of doubtful quality"},
+    {ar:"يُترك العدد لتقدير فني المختبر",en:"Leave the count to the lab technician's judgment"}],a:0},
+{c:"job",q:{ar:"قيمة الاستلام المشترك مع مقاول الباطن قبل طلب معاينة الاستشاري:",en:"The value of a joint pre-inspection with the subcontractor before calling the consultant:"},
+ o:[{ar:"إجراء شكلي يستهلك وقت المراقب",en:"A formality that wastes the inspector's time"},
+    {ar:"تصفية الملاحظات مسبقاً فيقل رفض الاستشاري، وتُوثق جاهزية الأعمال ويُبنى سجل جودة احترافي",en:"Filtering snags in advance so consultant rejections drop, readiness is documented, and a professional quality record is built"},
+    {ar:"نقل مسؤولية الجودة كاملة للمقاول",en:"Shifting full quality responsibility to the subcontractor"},
+    {ar:"الاستغناء عن معاينة الاستشاري لاحقاً",en:"Replacing the consultant's inspection later"}],a:1},
+{c:"job",q:{ar:"فحص أعمال المباني (البلوك) أثناء التنفيذ يركز جوهرياً على:",en:"Inspecting blockwork during execution focuses fundamentally on:"},
+ o:[{ar:"نظافة الموقع حول المباني",en:"Site tidiness around the walls"},
+    {ar:"سرعة الإنجاز اليومي بالمتر المربع",en:"Daily output speed in square meters"},
+    {ar:"الرأسية والأفقية بالميزان والخيط، تعشيق المداميك، مونة الفواصل، ودرايات/جسور الفتحات وفق العينة المعتمدة",en:"Verticality and alignment by level and line, coursing bond, joint mortar, and lintels/sills per the approved mock-up"},
+    {ar:"لون البلوك وتجانسه الظاهري",en:"Block color and visual uniformity"}],a:2},
+{c:"job",q:{ar:"الموقع يضغط لصب عنصر لم يكتمل استلام حديده (نقطة Hold للاستشاري) لتدارك الجدول. موقف المراقب:",en:"Site pushes to pour an element whose rebar inspection (a consultant hold point) is incomplete, to recover schedule. The inspector's stance:"},
+ o:[{ar:"السماح بالصب مع التصوير الفوتوغرافي للحديد كبديل",en:"Allow the pour with photos of the rebar as a substitute"},
+    {ar:"السماح بصب جزئي لحين وصول الاستشاري",en:"Allow a partial pour until the consultant arrives"},
+    {ar:"ترك القرار لمدير المشروع وتنفيذ ما يقرره",en:"Leave it to the project manager and follow his call"},
+    {ar:"لا صب قبل إغلاق نقطة الـ Hold — تجاوزها مخالفة جودة موثقة قد تؤدي لرفض العنصر بالكامل وهدمه",en:"No pour before the hold point is closed — bypassing it is a documented quality breach that can lead to total rejection and demolition of the element"}],a:3},
+{c:"job",q:{ar:"اختبار مكعبات الخرسانة القياسي يتم عند أعمار:",en:"Standard concrete cube tests are performed at ages of:"},
+ o:[{ar:"7 و28 يوماً — ومعيار القبول النهائي هو مقاومة 28 يوماً",en:"7 and 28 days — final acceptance is based on the 28-day strength"},
+    {ar:"يوم واحد فقط",en:"One day only"},
+    {ar:"90 يوماً فقط",en:"90 days only"},
+    {ar:"3 و10 أيام",en:"3 and 10 days"}],a:0},
+{c:"job",q:{ar:"اختبار الهبوط (Slump Test) قبل الصب يقيس:",en:"The slump test before pouring measures:"},
+ o:[{ar:"مقاومة الخرسانة للضغط",en:"The concrete's compressive strength"},
+    {ar:"قوام الخرسانة وقابليتها للتشغيل ومطابقتها للخلطة المعتمدة",en:"The concrete's consistency/workability and conformity to the approved mix"},
+    {ar:"نسبة الحديد في الخرسانة",en:"The steel ratio in the concrete"},
+    {ar:"درجة حرارة الموقع",en:"The site temperature"}],a:1},
+{c:"job",q:{ar:"في خطة الفحص والاختبار (ITP)، نقطة التوقف الإلزامي (Hold Point) تعني:",en:"In an ITP, a Hold Point means:"},
+ o:[{ar:"نقطة يكتفى فيها بإخطار الاستشاري",en:"A point where notifying the consultant is enough"},
+    {ar:"استراحة العمال",en:"The workers' break"},
+    {ar:"لا يجوز تجاوزها ومتابعة العمل إلا بحضور وتوقيع الجهة المحددة (الاستشاري/الجودة)",en:"Work may not proceed past it without the designated party's (consultant/QC) attendance and sign-off"},
+    {ar:"نهاية المشروع",en:"The end of the project"}],a:2},
+{c:"job",q:{ar:"أهمية الكراسي والفواصل (Spacers) لحديد التسليح قبل الصب:",en:"The importance of rebar spacers/chairs before pouring:"},
+ o:[{ar:"تثبيت الشدة الخشبية فقط",en:"Fixing the formwork only"},
+    {ar:"تسهيل المشي فوق الحديد",en:"Making it easier to walk on the steel"},
+    {ar:"تقليل كمية الخرسانة المطلوبة",en:"Reducing the concrete quantity needed"},
+    {ar:"ضمان الغطاء الخرساني المحدد لحماية الحديد من الصدأ وتحقيق مقاومة الحريق والمتانة",en:"Ensuring the specified concrete cover that protects rebar from corrosion and achieves fire resistance and durability"}],a:3},
+{c:"job",q:{ar:"استلام أعمال العزل المائي للحمامات والأسطح يكون باختبار:",en:"Waterproofing works in bathrooms/roofs are accepted via:"},
+ o:[{ar:"الغمر بالماء (Ponding) لمدة 24-48 ساعة والتأكد من عدم التسرب قبل التغطية بالطبقات التالية",en:"A ponding test for 24-48 hours confirming no leakage before covering with subsequent layers"},
+    {ar:"الفحص البصري السريع فقط",en:"A quick visual check only"},
+    {ar:"قياس سماكة الطبقة فقط",en:"Measuring layer thickness only"},
+    {ar:"الاكتفاء بشهادة المورد",en:"The supplier's certificate alone"}],a:0},
+{c:"job",q:{ar:"عند إقفال مضلع مساحي (Traverse) ظهر خطأ إقفال ضمن المسموح. التصرف الصحيح:",en:"A traverse closes with an error within tolerance. The correct action:"},
+ o:[{ar:"تجاهل الخطأ تماماً دون معالجة",en:"Ignore the error entirely"},
+    {ar:"توزيع الخطأ تصحيحياً على نقاط المضلع وفق الطريقة المعتمدة وتوثيق الحساب",en:"Adjust by distributing the error across the traverse points per the approved method and document the computation"},
+    {ar:"إعادة كل القياسات إجبارياً",en:"Mandatorily remeasure everything"},
+    {ar:"تعديل نقطة الروبير الأساسية",en:"Shift the main benchmark"}],a:1},
+{c:"job",q:{ar:"نقل المنسوب المعتمد إلى أدوار متكررة في برج يتم بشكل صحيح بـ:",en:"Transferring the approved level to repeated tower floors is correctly done by:"},
+ o:[{ar:"القياس بالمتر اليدوي من بلاط كل دور",en:"Hand-taping from each floor's tiles"},
+    {ar:"التقدير بالعين من الدور السابق",en:"Visual estimation from the previous floor"},
+    {ar:"القياس الدقيق بالشريط/الميزان من نقطة مرجعية معتمدة مع التحقق الدوري وتوثيق النتائج",en:"Precise tape/level measurement from an approved reference point with periodic verification and documented results"},
+    {ar:"الاعتماد على فتحة المصعد فقط",en:"Relying on the lift shaft only"}],a:2},
+{c:"job",q:{ar:"وصلت خرسانة جاهزة للموقع وتجاوز زمن خلطها المدة المسموحة بالمواصفات. تصرف المراقب الصحيح:",en:"Ready-mix concrete arrives with mixing time exceeding the specified limit. The supervisor's correct action:"},
+ o:[{ar:"قبولها لتجنب تعطيل الصب",en:"Accept it to avoid delaying the pour"},
+    {ar:"إضافة ماء لتحسين قوامها وصبها",en:"Add water to improve workability and pour"},
+    {ar:"صبها في عناصر غير إنشائية دون اعتماد",en:"Pour it into non-structural elements without approval"},
+    {ar:"رفض الشحنة وتوثيق ذلك في تقرير الموقع وإبلاغ الاستشاري ومراقبة الشحنات التالية",en:"Reject the load, document it in the site report, inform the consultant, and monitor subsequent deliveries"}],a:3}
+],
+est:[
+{c:"job",q:{ar:"المنهجية الصحيحة لحصر الكميات من مخططات العطاء:",en:"The correct methodology for quantity take-off from tender drawings:"},
+ o:[{ar:"القياس وفق أسلوب القياس المعتمد في العقد (POMI/SMM/CESMM) مع سجل افتراضات موثق لكل بند غامض",en:"Measuring per the contract's method of measurement (POMI/SMM/CESMM) with a documented assumptions log for every ambiguous item"},
+    {ar:"القياس التقريبي السريع ثم إضافة نسبة أمان موحدة",en:"Quick approximate measurement plus a flat safety percentage"},
+    {ar:"اعتماد كميات مشروع سابق مشابه",en:"Adopting quantities from a similar past project"},
+    {ar:"انتظار كميات الموقع الفعلية بعد الترسية",en:"Waiting for actual site quantities after award"}],a:0},
+{c:"job",q:{ar:"عقد إعادة قياس (Re-measured) بجدول كميات يعني:",en:"A re-measured contract with a BOQ means:"},
+ o:[{ar:"السعر الإجمالي ثابت مهما تغيرت الكميات",en:"The total price is fixed however quantities change"},
+    {ar:"الكميات تُعاد حسب المنفذ فعلياً وتطبق عليها أسعار الوحدات التعاقدية",en:"Quantities are re-measured as actually executed and the contractual unit rates are applied to them"},
+    {ar:"الأسعار تعاد جميعها مع كل مستخلص",en:"All rates are re-priced with every certificate"},
+    {ar:"الكميات والأسعار قابلة للتغيير معاً بحرية",en:"Both quantities and rates change freely"}],a:1},
+{c:"job",q:{ar:"البناء الصحيح لسعر وحدة بند (Unit Rate Build-up) يشمل:",en:"A correct unit rate build-up includes:"},
+ o:[{ar:"تكلفة المواد والعمالة فقط — والباقي في الربح",en:"Material and labor cost only — the rest sits in profit"},
+    {ar:"سعر السوق السائد للبند كما هو",en:"The prevailing market rate for the item as-is"},
+    {ar:"مواد + عمالة + معدات + باطن + حصة المصاريف غير المباشرة والتمهيدية + مخاطر + ربح",en:"Materials + labor + plant + subcontract + allocated indirects and preliminaries + risk + profit"},
+    {ar:"تكلفة البند في آخر ثلاثة مشاريع كمتوسط",en:"The item's average cost over the last three projects"}],a:2},
+{c:"job",q:{ar:"اكتشفت غموضاً مؤثراً في وثائق مناقصة قبل موعد الإغلاق بأسبوع. التصرف الاحترافي:",en:"You find a material ambiguity in tender documents a week before closing. The professional action:"},
+ o:[{ar:"تسعيره بأعلى التفسيرات تكلفة احتياطاً",en:"Price the most expensive interpretation to be safe"},
+    {ar:"تسعيره بأقل التفسيرات للفوز ثم المطالبة لاحقاً",en:"Price the cheapest to win, then claim later"},
+    {ar:"تجاهله إن كانت قيمته أقل من 1% من العطاء",en:"Ignore it if worth less than 1% of the bid"},
+    {ar:"استفسار رسمي (Tender Query) قبل الإغلاق، وإن لم يُجب يُسعّر بافتراض موثق يُعلن في خطاب العرض",en:"A formal tender query before closing; if unanswered, price on a documented assumption declared in the bid letter"}],a:3},
+{c:"job",q:{ar:"أهمية زيارة الموقع قبل التسعير:",en:"The importance of the pre-pricing site visit:"},
+ o:[{ar:"ظروف الموقع (الوصول، التربة الظاهرة، الخدمات، الجوار، مساحات التشوين) تغير التكاليف غير المباشرة والتمهيدية جوهرياً",en:"Site conditions (access, visible ground, utilities, neighbors, laydown space) materially change indirects and preliminaries"},
+    {ar:"إجراء شكلي لإثبات الجدية للمالك",en:"A formality proving seriousness to the owner"},
+    {ar:"تفيد فقط في مشاريع البنية التحتية",en:"Useful only for infrastructure projects"},
+    {ar:"يغني عنها تقرير التربة المرفق بالعطاء",en:"The soil report in the tender makes it unnecessary"}],a:0},
+{c:"job",q:{ar:"مناقصة بمدة تنفيذ 3 سنوات دون بند تعويض عن تقلب الأسعار (Escalation). التعامل التسعيري السليم:",en:"A 3-year tender with no price escalation clause. The sound pricing treatment:"},
+ o:[{ar:"تجاهل الموضوع — التضخم يصيب الجميع بالتساوي",en:"Ignore it — inflation hits all bidders equally"},
+    {ar:"تقدير مخاطرة التصعيد للمواد الحرجة وتسعيرها، أو التحفظ بطلب البند في خطاب العرض، مع عقود توريد مبكرة مثبتة الأسعار",en:"Quantify and price escalation risk for critical materials, or qualify the bid requesting the clause, backed by early fixed-price supply agreements"},
+    {ar:"خصم نسبة من الربح لامتصاص التضخم",en:"Shave profit to absorb inflation"},
+    {ar:"رفض دخول المناقصة من حيث المبدأ",en:"Decline to bid on principle"}],a:1},
+{c:"job",q:{ar:"بنود التمهيديات (Preliminaries) في العطاء تمثل:",en:"Preliminaries in a bid represent:"},
+ o:[{ar:"هامش الربح الموزع على البنود",en:"Profit margin distributed across items"},
+    {ar:"احتياطي المخاطر العام",en:"The general risk contingency"},
+    {ar:"تكاليف إدارة وتجهيز الموقع: الطاقم الإشرافي، المكاتب والمرافق المؤقتة، الضمانات والتأمينات، والمعدات العامة — وتقديرها الخاطئ يضرب المشروع كاملاً",en:"Site management and establishment costs: supervision staff, temporary offices and utilities, bonds and insurances, and general plant — mispricing them damages the whole project"},
+    {ar:"أتعاب الاستشاري والتصميم",en:"Consultant and design fees"}],a:2},
+{c:"job",q:{ar:"قرار الدخول في مناقصة (Bid/No-Bid) يُبنى مهنياً على:",en:"A professional bid/no-bid decision is based on:"},
+ o:[{ar:"حجم المشروع — الكبير يستحق الدخول دائماً",en:"Project size — big ones are always worth bidding"},
+    {ar:"عدد المنافسين المتوقع فقط",en:"The expected number of competitors only"},
+    {ar:"رغبة الإدارة في النمو بأي ثمن",en:"Management's appetite to grow at any cost"},
+    {ar:"تقييم موزون: القدرة الفنية والمالية والطاقة الحالية، مخاطر العقد والعميل، والهامش المتوقع مقابل كلفة إعداد العطاء",en:"A weighted assessment: technical and financial capacity, current workload, contract and client risk, and expected margin versus bidding cost"}],a:3},
+{c:"job",q:{ar:"الفرق بين المبلغ الاحتياطي (Provisional Sum) ومبلغ التكلفة الأولية (Prime Cost):",en:"The difference between a Provisional Sum and a Prime Cost (PC) Sum:"},
+ o:[{ar:"الاحتياطي لأعمال غير محددة الملامح بعد، وPC لمواد/أعمال محددة يسمّي المالك موردها وتضاف عليها نسب المقاول",en:"A provisional sum covers works not yet defined; a PC sum covers specified materials/works from a supplier the owner names, plus the contractor's percentages"},
+    {ar:"لا فرق عملياً بينهما",en:"Practically no difference"},
+    {ar:"PC يخص المالك والاحتياطي يخص المقاول",en:"PC belongs to the owner, provisional to the contractor"},
+    {ar:"الاحتياطي يصرف حتماً وPC قد لا يصرف",en:"Provisional is always spent; PC may not be"}],a:0},
+{c:"job",q:{ar:"بند بمخاطرة تنفيذية عالية (حفر بجوار مبنى قائم مثلاً). التسعير المهني للمخاطرة:",en:"An item with high execution risk (e.g., excavation beside an existing building). Professional risk pricing:"},
+ o:[{ar:"تجاهلها — المخاطر جزء طبيعي من المقاولات",en:"Ignore it — risk is the nature of contracting"},
+    {ar:"تقدير كلفة سيناريوهات المخاطرة وضوابطها وتسعيرها بوعي في البند أو المخاطر، أو التحفظ الواضح في خطاب العرض",en:"Cost the risk scenarios and their controls and price them consciously in the item or risk allowance, or qualify the bid explicitly"},
+    {ar:"مضاعفة سعر البند ثلاث مرات احتياطاً",en:"Triple the item rate as a blanket cover"},
+    {ar:"استبعاد البند من العطاء دون إشارة",en:"Silently exclude the item from the bid"}],a:1},
+{c:"job",q:{ar:"مقارنة عروض مقاولي الباطن للعطاء تتم بشكل سليم عبر:",en:"Comparing subcontractor quotations for a bid is soundly done through:"},
+ o:[{ar:"اختيار الأقل سعراً مباشرة لتقليل التكلفة",en:"Picking the lowest price outright to cut cost"},
+    {ar:"اختيار الأعلى سعراً افتراضاً للجودة",en:"Picking the highest assuming quality"},
+    {ar:"جدول مقارنة بنطاق موحد (Like-for-Like): توحيد الاستثناءات والشمولات والمدد وشروط الدفع قبل الحكم بالسعر",en:"A like-for-like comparison schedule: normalizing exclusions, inclusions, durations, and payment terms before judging on price"},
+    {ar:"التفاوض مع الجميع على خصم موحد",en:"Negotiating a flat discount with everyone"}],a:2},
+{c:"job",q:{ar:"البرنامج الزمني المرفق بالعطاء (Tender Programme) قيمته:",en:"The tender programme submitted with the bid is valuable because:"},
+ o:[{ar:"شكلية — الجدول الفعلي يعد بعد الترسية",en:"Cosmetic — the real programme comes after award"},
+    {ar:"تسويقية لإبهار لجنة الفحص",en:"Marketing, to impress the evaluation committee"},
+    {ar:"تخص قسم التخطيط ولا علاقة للتسعير بها",en:"It is planning's business, unrelated to pricing"},
+    {ar:"يثبت منهجية وقابلية التنفيذ ويربط التسعير بالمدد (تمهيديات/معدات)، ويصبح مرجعاً للمطالبات الزمنية لاحقاً",en:"It proves methodology and feasibility, ties pricing to durations (prelims/plant), and later anchors extension-of-time claims"}],a:3},
+{c:"job",q:{ar:"منحنى S للتدفق النقدي عند إعداد العطاء يستخدم لـ:",en:"An S-curve cash flow at bid stage is used to:"},
+ o:[{ar:"تقدير ذروة التمويل المطلوب وتكلفته وأثر شروط الدفع والمحتجزات على ربحية المشروع الحقيقية",en:"Estimate peak funding needs and financing cost, and the effect of payment terms and retention on the project's true profitability"},
+    {ar:"عرض تقدم الأعمال على المالك شهرياً",en:"Show the owner monthly progress"},
+    {ar:"حساب غرامات التأخير المتوقعة",en:"Compute expected delay penalties"},
+    {ar:"توزيع العمالة على فترات التنفيذ",en:"Distribute labor across execution periods"}],a:0},
+{c:"job",q:{ar:"التحفظات والاستثناءات (Qualifications/Exclusions) في خطاب العرض:",en:"Qualifications and exclusions in the bid letter:"},
+ o:[{ar:"تُحذف دائماً لأنها تضعف فرص الفوز",en:"Always removed — they weaken the chance of winning"},
+    {ar:"وثيقة حماية أساسية: تحدد الافتراضات وحدود النطاق والأسعار، وتحسم النزاعات لاحقاً — وتصاغ بوضوح لا يفسد العرض",en:"A core protection document: it fixes assumptions, scope limits, and pricing bases, settling later disputes — drafted clearly without spoiling the offer"},
+    {ar:"تذكر شفهياً في جلسة التفاوض فقط",en:"Mentioned only verbally in negotiations"},
+    {ar:"تضاف بعد الترسية في صيغة العقد",en:"Added after award during contract drafting"}],a:1},
+{c:"job",q:{ar:"بعد فتح المظاريف طلب المالك خصماً 10% للترسية عليك. التعامل المهني:",en:"After bid opening the owner asks for a 10% discount to award you. The professional handling:"},
+ o:[{ar:"القبول الفوري — الفوز بالمشروع أولاً والباقي يدبر",en:"Accept instantly — win the job first, figure it out later"},
+    {ar:"الرفض المطلق لأن السعر نهائي",en:"Refuse outright — the price is final"},
+    {ar:"دراسة أثر الخصم على الهامش وعرض بدائل: هندسة قيمية، تعديل نطاق/مواصفات، شروط دفع أفضل — بدل خصم أعمى يستنزف المشروع",en:"Assess the discount's margin impact and offer alternatives: value engineering, scope/spec adjustments, better payment terms — instead of a blind cut that bleeds the project"},
+    {ar:"خصم 10% من أسعار مقاولي الباطن بالمقابل",en:"Pass the 10% cut down to the subcontractors"}],a:2},
+{c:"job",q:{ar:"سعّرت بنداً بتكلفة 100 وتريد هامشاً (Margin) 20% من سعر البيع. سعر البيع الصحيح:",en:"An item costs 100 and you want a 20% margin on selling price. The correct selling price:"},
+ o:[{ar:"120 — تضيف 20% على التكلفة",en:"120 — add 20% on cost"},
+    {ar:"110 — نصف النسبة للأمان التنافسي",en:"110 — half the percentage for competitiveness"},
+    {ar:"140 — لتغطية أي خطأ تقدير",en:"140 — to cover any estimating error"},
+    {ar:"125 — لأن الهامش من سعر البيع (100 ÷ 0.8)، والخلط بينه وبين الإضافة على التكلفة (Markup) يفقدك 5 نقاط ربح",en:"125 — margin is on selling price (100 ÷ 0.8); confusing it with markup on cost silently costs you 5 points of profit"}],a:3}
+]};
+
+/* ================= STATE ================= */
+let lang="ar", quiz=[], idx=0, answers=[], timerInt=null, tleft=0, startTime=0, result=null, hrData=[];
+let hrSorted=[], hrExpanded=new Set();
+
+/* ================= I18N ================= */
+function t(k){return I[lang][k];}
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.documentElement.dir = lang==="ar" ? "rtl" : "ltr";
+  document.getElementById("langbtn").textContent=t("lang");
+  document.getElementById("tb-title").textContent=t("tb");
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const k=el.getAttribute("data-i18n"); if(I[lang][k]!==undefined) el.innerHTML=I[lang][k];
+  });
+  document.getElementById("inst").innerHTML=t("inst");
+  document.querySelectorAll("[data-i18n-ph]").forEach(el=>{el.placeholder=I[lang][el.getAttribute("data-i18n-ph")]||"";});
+  if(document.getElementById("scr-quiz").classList.contains("active")) renderQ(false);
+  if(document.getElementById("scr-report").classList.contains("active")&&result) renderReport();
+  if(document.getElementById("scr-hr").classList.contains("active")) renderHR();
+}
+function toggleLang(){lang = lang==="ar" ? "en" : "ar"; applyLang();}
+
+function showScreen(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  window.scrollTo(0,0);
+}
+
+/* ================= QUIZ FLOW ================= */
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function startQuiz(){
+  const name=document.getElementById("f-name").value.trim(),
+        id=document.getElementById("f-id").value.trim(),
+        job=document.getElementById("f-job").value.trim(),
+        dept=document.getElementById("f-dept").value,
+        email=document.getElementById("f-email").value.trim();
+  if(!name||!id||!job||!dept){alert(t("fill"));return;}
+  if(!/^\S+@\S+\.\S+$/.test(email)){alert(t("fill_email"));return;}
+  const pool=[...GENERAL,...DEPT[dept]];
+  quiz=shuffle(pool.map(q=>{
+    const order=shuffle([0,1,2,3]);
+    return {c:q.c,q:q.q,o:order.map(i=>q.o[i]),a:order.indexOf(q.a)};
+  }));
+  answers=new Array(quiz.length).fill(null);
+  idx=0; startTime=Date.now();
+  result={name,id,job,dept,email};
+  showScreen("scr-quiz"); renderQ(true);
+}
+
+function renderQ(reset){
+  const q=quiz[idx];
+  document.getElementById("qcount").textContent=(lang==="ar"?"سؤال ":"Question ")+(idx+1)+" / "+quiz.length;
+  document.getElementById("pfill").style.width=((idx)/quiz.length*100)+"%";
+  document.getElementById("qtext").textContent=q.q[lang];
+  const box=document.getElementById("opts"); box.innerHTML="";
+  q.o.forEach((o,i)=>{
+    const d=document.createElement("div");
+    d.className="opt"+(answers[idx]===i?" sel":"");
+    d.textContent=o[lang];
+    d.onclick=()=>{answers[idx]=i;renderQ(false);document.getElementById("nextbtn").disabled=false;};
+    box.appendChild(d);
+  });
+  document.getElementById("nextbtn").disabled=(answers[idx]===null);
+  document.getElementById("nextbtn").textContent=t("b_next");
+  if(reset) startTimer();
+}
+
+function startTimer(){
+  clearInterval(timerInt); tleft=SECONDS_PER_Q; paintTimer();
+  timerInt=setInterval(()=>{
+    tleft--; paintTimer();
+    if(tleft<=0){clearInterval(timerInt); nextQ(true);}
+  },1000);
+}
+function paintTimer(){
+  const el=document.getElementById("timer");
+  el.textContent="⏱ "+tleft+(lang==="ar"?" ث":" s");
+  el.className="timer"+(tleft<=10?" warn":"");
+}
+
+function nextQ(){
+  clearInterval(timerInt);
+  idx++;
+  if(idx<quiz.length){renderQ(true);}
+  else finishQuiz();
+}
+
+function finishQuiz(){
+  const dur=Math.round((Date.now()-startTime)/1000);
+  let score=0; const comp={};
+  quiz.forEach((q,i)=>{
+    if(!comp[q.c])comp[q.c]={ok:0,tot:0};
+    comp[q.c].tot++;
+    if(answers[i]===q.a){score++;comp[q.c].ok++;}
+  });
+  const total=quiz.length, pct=Math.round(score/total*100);
+  const now=new Date();
+  result={...result,score,total,pct,comp,dur,
+    date:now.toISOString().slice(0,10),time:now.toTimeString().slice(0,5),lang};
+  result.sig=sign(result);
+  autoSubmit();
+  showScreen("scr-gate");
+}
+
+function levelOf(pct){return pct>=85?3:pct>=70?2:pct>=50?1:0;}
+const LV_COLORS=["#c0392b","#d68910","#2e86c1","#1e8e5a"];
+
+function renderReport(){
+  const r=result, lvl=levelOf(r.pct);
+  document.getElementById("r-meta").textContent=r.name+" — "+t("d_"+r.dept)+" — "+r.date;
+  document.getElementById("r-pct").textContent=r.pct+"%";
+  const ring=document.getElementById("ring");
+  ring.style.background="conic-gradient("+LV_COLORS[lvl]+" "+(r.pct*3.6)+"deg,#dfe5ee 0deg)";
+  ring.style.boxShadow="inset 0 0 0 12px var(--card)";
+  ring.style.color="var(--navy)";
+  const badge=document.getElementById("r-badge");
+  badge.textContent=t("lv")[lvl]; badge.style.background=LV_COLORS[lvl]; badge.style.color="#fff";
+  const box=document.getElementById("compbox"); box.innerHTML="";
+  Object.keys(r.comp).forEach(c=>{
+    const v=r.comp[c], p=Math.round(v.ok/v.tot*100);
+    box.innerHTML+='<div class="comprow"><div class="ct"><span>'+t("comps")[c]+'</span><span>'+v.ok+'/'+v.tot+'</span></div><div class="cbar"><div style="width:'+p+'%;background:'+LV_COLORS[levelOf(p)]+'"></div></div></div>';
+  });
+  document.getElementById("r-note").innerHTML=t("r_note");
+  renderDev(r,lvl);
+  renderCareer(r,lvl);
+  setupReview();
+}
+
+function renderDev(r,lvl){
+  const dv=document.getElementById("devbox");
+  const strengths=[],devs=[];
+  Object.keys(r.comp).forEach(c=>{
+    const v=r.comp[c],p=Math.round(v.ok/v.tot*100);
+    (p>=75?strengths:devs).push({c,p,v});
+  });
+  devs.sort((a,b)=>a.p-b.p);
+  let h='<div class="profilebox" style="background:#f6f1e7;border-color:#e3d4ae">'+t("psych_intro")+'</div>';
+  h+='<div class="sechead">'+t("r_profile")+'</div><div class="profilebox">'+t("prof")[lvl]+'</div>';
+  h+='<div class="sechead">'+t("r_str")+'</div>';
+  if(strengths.length){
+    strengths.forEach(s=>{
+      h+='<div class="devcard strength"><h3><span>'+t("comps")[s.c]+' — '+s.v.ok+'/'+s.v.tot+'</span><span class="pillok">'+t("pill_s")+' · '+t("bands")[bandOf(s.p)]+'</span></h3><div class="meaning"><b>'+t("r_what")+'</b> '+DEV[s.c][lang].m+'</div></div>';
+    });
+  } else h+='<div class="profilebox">'+t("r_nostr")+'</div>';
+  h+='<div class="sechead">'+t("r_dev")+'</div>';
+  if(devs.length){
+    devs.forEach(d=>{
+      h+='<div class="devcard weak"><h3><span>'+t("comps")[d.c]+' — '+d.v.ok+'/'+d.v.tot+'</span><span class="pilldev">'+t("pill_d")+' · '+t("bands")[bandOf(d.p)]+'</span></h3>'+
+         '<div class="meaning" style="color:var(--teal);font-weight:600">'+t("grow_lead")+'</div>'+
+         '<div class="meaning"><b>'+t("r_what")+'</b> '+DEV[d.c][lang].m+'</div>'+
+         '<div class="meaning" style="margin-bottom:0"><b>'+t("r_how")+'</b></div><ul>'+DEV[d.c][lang].t.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>';
+    });
+  } else h+='<div class="profilebox">'+t("r_nodev")+'</div>';
+  dv.innerHTML=h;
+}
+
+/* ============ PSYCHOMETRIC: bands, career path, succession, review ============ */
+function bandOf(p){return p>=90?3:p>=75?2:p>=50?1:0;}
+const CAREERS={
+proj:{ar:["مهندس موقع","مهندس مشروع أول","مدير مشروع","مدير مشاريع / عمليات"],en:["Site Engineer","Senior Project Engineer","Project Manager","Projects / Operations Director"]},
+fin:{ar:["محاسب","محاسب أول","رئيس حسابات","مدير مالي"],en:["Accountant","Senior Accountant","Chief Accountant","Finance Manager"]},
+hr:{ar:["أخصائي موارد بشرية","أخصائي أول","مشرف موارد بشرية","مدير موارد بشرية"],en:["HR Specialist","Senior HR Specialist","HR Supervisor","HR Manager"]},
+proc:{ar:["مسؤول مشتريات","مسؤول مشتريات أول","مشرف مشتريات","مدير مشتريات وسلاسل إمداد"],en:["Procurement Officer","Senior Procurement Officer","Procurement Supervisor","Procurement & Supply Chain Manager"]},
+tech:{ar:["مهندس مكتب فني","مهندس مكتب فني أول","رئيس مكتب فني","مدير فني"],en:["Technical Office Engineer","Senior Technical Office Engineer","Technical Office Head","Technical Manager"]},
+mnt:{ar:["فني / مهندس صيانة","مهندس صيانة أول","مشرف صيانة","مدير صيانة"],en:["Maintenance Technician / Engineer","Senior Maintenance Engineer","Maintenance Supervisor","Maintenance Manager"]},
+hse:{ar:["مسؤول سلامة","ضابط سلامة أول","مشرف أمن وسلامة","مدير الأمن والسلامة"],en:["Safety Officer","Senior HSE Officer","HSE Supervisor","HSE Manager"]},
+sup:{ar:["مراقب أعمال / مساح","مراقب أول","مفتش رئيسي / مشرف تنفيذ","مدير تنفيذ ومراقبة جودة"],en:["Site Inspector / Surveyor","Senior Inspector","Chief Inspector / Execution Supervisor","Execution & QC Manager"]},
+est:{ar:["مهندس حصر كميات","مهندس تسعير أول","رئيس قسم التسعير والمناقصات","مدير عقود وتسعير"],en:["QS Engineer","Senior Estimation Engineer","Tendering & Estimation Head","Contracts & Estimation Manager"]}};
+function renderCareer(r,lvl){
+  const cb=document.getElementById("careerbox");
+  if(!CAREERS[r.dept]){cb.innerHTML="";return;}
+  const steps=CAREERS[r.dept][lang];
+  let path='';
+  steps.forEach((st,i)=>{path+='<span style="display:inline-block;background:#eef3fa;border:1px solid #cfdcf0;border-radius:16px;padding:5px 13px;margin:3px;font-size:12.5px;font-weight:700;color:var(--navy)">'+(i+1)+'. '+st+'</span>';});
+  let h='<div class="sechead">'+t("c_title")+'</div>';
+  h+='<div class="devcard"><div class="meaning"><b>'+t("c_path")+'</b></div><div>'+path+'</div></div>';
+  h+='<div class="devcard strength"><div class="meaning"><b>'+t("c_ready")+'</b></div><div class="meaning" style="margin:0">'+t("ready")[lvl]+'</div></div>';
+  const rows=[];
+  Object.keys(r.comp).forEach(c=>{const v=r.comp[c],p=Math.round(v.ok/v.tot*100);if(p<75)rows.push({c,p});});
+  if(rows.length){
+    h+='<div class="devcard"><div class="meaning"><b>'+t("c_dev_plan")+'</b></div><div style="overflow-x:auto"><table style="margin-top:6px"><tr><th>'+t("c_comp")+'</th><th>'+t("c_cur")+'</th><th>'+t("c_tgt")+'</th><th>'+t("c_act")+'</th></tr>';
+    rows.forEach(x=>{h+='<tr><td>'+t("comps")[x.c]+'</td><td>'+t("bands")[bandOf(x.p)]+'</td><td><b>'+t("bands")[2]+'</b></td><td>'+DEV[x.c][lang].t[0]+'</td></tr>';});
+    h+='</table></div></div>';
+  }
+  cb.innerHTML=h;
+}
+function setupReview(){
+  const btn=document.getElementById("revbtn");
+  if(btn) btn.style.display=(quiz&&quiz.length)?"inline-block":"none";
+  const rb=document.getElementById("reviewbox"); rb.style.display="none"; rb.innerHTML="";
+}
+function toggleReview(){
+  const rb=document.getElementById("reviewbox");
+  if(rb.style.display==="none"||!rb.innerHTML){renderReview();rb.style.display="block";}
+  else rb.style.display="none";
+}
+function renderReview(){
+  if(!quiz||!quiz.length)return;
+  const rb=document.getElementById("reviewbox");
+  let h='<div class="sechead">'+t("rev_title")+'</div>';
+  quiz.forEach((q,i)=>{
+    const ok=answers[i]===q.a;
+    h+='<div class="devcard '+(ok?"strength":"weak")+'">'+
+       '<h3 style="gap:10px"><span style="flex:1">'+(i+1)+'. '+esc(q.q[lang])+'</span><span class="'+(ok?"pillok":"pilldev")+'" style="white-space:nowrap">'+(ok?t("rev_ok"):t("comps")[q.c])+'</span></h3>'+
+       (ok?'':'<div class="meaning"><b>'+t("rev_you")+':</b> '+(answers[i]===null?t("rev_skip"):esc(q.o[answers[i]][lang]))+'</div>')+
+       '<div class="meaning"><b>'+t("rev_best")+':</b> '+esc(q.o[q.a][lang])+'</div>'+
+       '<div class="meaning" style="margin:0"><b>'+t("rev_why")+'</b> '+t("exps")[q.c]+'</div></div>';
+  });
+  rb.innerHTML=h;
+}
+
+/* ================= RESULT FILE + SIGNATURE ================= */
+function hash(s){let h=5381;for(let i=0;i<s.length;i++){h=((h<<5)+h+s.charCodeAt(i))>>>0;}return h.toString(36);}
+function sign(r){
+  const base=[r.name,r.id,r.job,r.dept,r.score,r.total,r.pct,r.date,r.time,r.dur,
+    Object.keys(r.comp).sort().map(k=>k+":"+r.comp[k].ok+"/"+r.comp[k].tot).join(",")].join("|");
+  return hash(SALT+"::"+base+"::"+SALT);
+}
+function downloadResult(){
+  const blob=new Blob([JSON.stringify(result,null,2)],{type:"application/json"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="BCC_Result_"+result.name.replace(/\s+/g,"_")+"_"+result.date+".json";
+  a.click(); URL.revokeObjectURL(a.href);
+}
+
+function autoSubmit(){
+  try{
+    const all=JSON.parse(localStorage.getItem("bcc_hr_results")||"[]");
+    const rec=Object.assign({valid:true},result);
+    if(!all.some(x=>x.id===rec.id&&x.date===rec.date&&x.time===rec.time)) all.push(rec);
+    localStorage.setItem("bcc_hr_results",JSON.stringify(all));
+  }catch(e){}
+}
+function exitQuiz(){
+  ["f-name","f-id","f-job","f-email"].forEach(i=>document.getElementById(i).value="");
+  document.getElementById("f-dept").value="";
+  result=null; quiz=[]; answers=[];
+  const rb=document.getElementById("reviewbox"); rb.style.display="none"; rb.innerHTML="";
+  showScreen("scr-welcome");
+}
+
+function buildResultText(){
+  return t("mail_intro")+"\n"+JSON.stringify(result);
+}
+function sendAndReveal(){
+  const r=result;
+  const url="mailto:M.hamdy@backcombined.com?cc="+encodeURIComponent(r.email||"")+
+    "&subject="+encodeURIComponent(t("mail_subj")+" - "+r.name+" - "+r.id)+
+    "&body="+encodeURIComponent(buildResultText());
+  window.location.href=url;
+  setTimeout(function(){renderReport();showScreen("scr-report");},900);
+}
+function copyResult(){
+  const txt=buildResultText();
+  try{
+    navigator.clipboard.writeText(txt).then(function(){alert(t("copied"));});
+  }catch(e){
+    const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");alert(t("copied"));}catch(e2){}
+    document.body.removeChild(ta);
+  }
+  renderReport();showScreen("scr-report");
+}
+function importPaste(){
+  const txt=document.getElementById("pastebox").value;
+  const m=txt.match(/\{[\s\S]*\}/);
+  if(!m){alert(t("paste_bad"));return;}
+  try{
+    const r=JSON.parse(m[0]);
+    if(!r.id||!r.comp||r.pct===undefined) throw new Error("bad");
+    r.valid=(r.sig===sign(r));
+    if(!hrData.some(x=>x.id===r.id&&x.date===r.date&&x.time===r.time)) hrData.push(r);
+    saveHR();renderHR();
+    document.getElementById("pastebox").value="";
+  }catch(e){alert(t("paste_bad"));}
+}
+
+/* ================= HR ================= */
+function saveHR(){try{localStorage.setItem("bcc_hr_results",JSON.stringify(hrData));}catch(e){}}
+function loadHR(){try{hrData=JSON.parse(localStorage.getItem("bcc_hr_results")||"[]");}catch(e){hrData=[];}}
+function hrLogin(){
+  if(document.getElementById("hr-pass").value===HR_PASS){
+    document.getElementById("hr-pass").value="";
+    document.getElementById("hr-err").textContent="";
+    loadHR();
+    showScreen("scr-hr"); renderHR();
+  } else document.getElementById("hr-err").textContent=t("hl_err");
+}
+function importResults(files){
+  let pending=files.length, ok=0, bad=[];
+  [...files].forEach(f=>{
+    const rd=new FileReader();
+    rd.onload=e=>{
+      try{
+        const r=JSON.parse(e.target.result);
+        r.valid = (r.sig===sign(r));
+        if(!hrData.some(x=>x.id===r.id&&x.date===r.date&&x.time===r.time)) hrData.push(r);
+        ok++;
+      }catch(err){bad.push(f.name);}
+      if(--pending===0){
+        saveHR(); renderHR();
+        let msg=t("imp_done")(ok);
+        if(bad.length) msg+="\n"+t("imp_bad")+bad.join(", ");
+        alert(msg);
+      }
+    };
+    rd.readAsText(f);
+  });
+  document.getElementById("importfile").value="";
+}
+function renderHR(){
+  const tb=document.getElementById("hrtable"), st=document.getElementById("hrstats"), cb=document.getElementById("hrcomps");
+  if(hrData.length){
+    const pcts=hrData.map(r=>r.pct);
+    const avg=Math.round(pcts.reduce((a,b)=>a+b,0)/pcts.length);
+    st.innerHTML=
+      '<div class="stat"><div class="v">'+hrData.length+'</div><div class="k">'+t("st_count")+'</div></div>'+
+      '<div class="stat"><div class="v">'+avg+'%</div><div class="k">'+t("st_avg")+'</div></div>'+
+      '<div class="stat"><div class="v">'+Math.max(...pcts)+'%</div><div class="k">'+t("st_top")+'</div></div>'+
+      '<div class="stat"><div class="v">'+Math.min(...pcts)+'%</div><div class="k">'+t("st_low")+'</div></div>';
+    const agg={};
+    hrData.forEach(r=>Object.keys(r.comp||{}).forEach(c=>{
+      if(!agg[c])agg[c]={ok:0,tot:0};
+      agg[c].ok+=r.comp[c].ok; agg[c].tot+=r.comp[c].tot;
+    }));
+    let html='<h2 style="font-size:15px;margin-top:6px">'+t("comp_avg")+'</h2><div class="compbox">';
+    Object.keys(agg).forEach(c=>{
+      const p=Math.round(agg[c].ok/agg[c].tot*100);
+      html+='<div class="comprow"><div class="ct"><span>'+t("comps")[c]+'</span><span>'+p+'%</span></div><div class="cbar"><div style="width:'+p+'%;background:'+LV_COLORS[levelOf(p)]+'"></div></div></div>';
+    });
+    cb.innerHTML=html+'</div>';
+  } else {st.innerHTML="";cb.innerHTML="";}
+  hrSorted=[...hrData].sort((a,b)=>b.pct-a.pct);
+  let h="";
+  if(hrData.length) h+='<caption style="caption-side:top;text-align:start;font-size:11.5px;color:var(--muted);padding:6px 2px">'+t("saved_note")+" — "+t("row_hint")+'</caption>';
+  h+="<tr>"+t("th").map(x=>"<th>"+x+"</th>").join("")+"</tr>";
+  hrSorted.forEach((r,i)=>{
+    const lvl=levelOf(r.pct);
+    h+='<tr class="clickable" onclick="toggleRow('+i+')"><td>'+esc(r.name)+"</td><td>"+esc(r.id)+"</td><td>"+esc(r.job)+"</td><td>"+t("d_"+r.dept)+"</td>"+
+       "<td>"+r.score+"/"+r.total+"</td><td><b>"+r.pct+"%</b></td>"+
+       '<td><span class="tag" style="background:'+LV_COLORS[lvl]+'">'+t("lv")[lvl]+"</span></td>"+
+       "<td>"+r.date+" "+(r.time||"")+"</td><td>"+fmtDur(r.dur)+"</td>"+
+       '<td style="color:'+(r.valid?"var(--ok)":"var(--bad)")+';font-weight:700">'+(r.valid?t("valid"):t("invalid"))+"</td></tr>";
+    if(hrExpanded.has(rowKey(r))){
+      let det='<div class="compbox" style="max-width:420px">';
+      Object.keys(r.comp||{}).forEach(c=>{
+        const v=r.comp[c],p=Math.round(v.ok/v.tot*100);
+        det+='<div class="comprow"><div class="ct"><span>'+t("comps")[c]+'</span><span>'+v.ok+'/'+v.tot+'</span></div><div class="cbar"><div style="width:'+p+'%;background:'+LV_COLORS[levelOf(p)]+'"></div></div></div>';
+      });
+      h+='<tr class="detailrow"><td colspan="10">'+det+'</div></td></tr>';
+    }
+  });
+  tb.innerHTML=h;
+}
+function rowKey(r){return r.id+"|"+r.date+"|"+(r.time||"");}
+function toggleRow(i){
+  const k=rowKey(hrSorted[i]);
+  if(hrExpanded.has(k)) hrExpanded.delete(k); else hrExpanded.add(k);
+  renderHR();
+}
+function esc(s){return String(s||"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));}
+function fmtDur(s){if(!s&&s!==0)return"";const m=Math.floor(s/60);return m+":"+String(s%60).padStart(2,"0");}
+function clearHR(){if(confirm(t("confirm_clear"))){hrData=[];saveHR();renderHR();}}
+function exportCSV(){
+  if(!hrData.length)return;
+  const compKeys=["comm","team","prob","time","eth","job"];
+  const head=[...t("th").slice(0,9),...compKeys.map(c=>t("comps")[c]),t("th")[9]];
+  const rows=[...hrData].sort((a,b)=>b.pct-a.pct).map(r=>{
+    const lvl=levelOf(r.pct);
+    return ['"'+r.name+'"','"'+r.id+'"','"'+r.job+'"','"'+t("d_"+r.dept)+'"',
+      r.score+"/"+r.total,r.pct+"%",'"'+t("lv")[lvl]+'"','"'+r.date+" "+(r.time||"")+'"','"'+fmtDur(r.dur)+'"',
+      ...compKeys.map(c=>r.comp&&r.comp[c]?r.comp[c].ok+"/"+r.comp[c].tot:"-"),
+      r.valid?t("valid"):t("invalid")].join(",");
+  });
+  const csv="﻿"+head.join(",")+"\n"+rows.join("\n");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+  a.download="BCC_Assessment_Results_"+new Date().toISOString().slice(0,10)+".csv";
+  a.click(); URL.revokeObjectURL(a.href);
+}
+
+/* prevent accidental page leave during quiz */
+window.addEventListener("beforeunload",e=>{
+  if(document.getElementById("scr-quiz").classList.contains("active")){e.preventDefault();e.returnValue="";}
+});
+
+applyLang();
+/* BCC Assessment v7.0 */
+</script>
+</body>
+</html>
